@@ -33,6 +33,12 @@ links:
     - url: https://pypi.org/project/nl4dv/1.0.0/
   website:
     - url: https://nl4dv.github.io/nl4dv/
+  twitter:
+    - label: X
+      url: https://x.com/arpitnarechania/status/1311708408555483137
+  linkedin:
+    - label: LinkedIn
+      url: https://www.linkedin.com/feed/update/urn:li:activity:6717823775368376320/
 citation_bibtex: |-
   @article{narechania2020nl4dv,
       author = {Narechania, Arpit and Srinivasan, Arjun and Stasko, John},

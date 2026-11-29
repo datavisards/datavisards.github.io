@@ -21,6 +21,9 @@ links:
     - url: https://github.com/datavisards/WebSeek
   system:
     - url: https://chromewebstore.google.com/detail/webseek/bmmfomheomfealmdjhobphnobadlgdga
+  linkedin:
+    - label: LinkedIn
+      url: https://www.linkedin.com/posts/yanwei-huang-b404552aa_chi2026-hci-humanaicollaboration-ugcPost-7457077242012045312-TLpp
 citation_bibtex: |-
   @inproceedings{huang2026webseek,
     author = {Huang, Yanwei and Narechania, Arpit},

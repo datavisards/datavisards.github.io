@@ -25,6 +25,9 @@ links:
     - url: https://youtu.be/hdKZnSeg-Hw
   talk:
     - url: https://youtu.be/z_DHjMe7ZZg
+  twitter:
+    - label: X
+      url: https://x.com/profembwall/status/1449055221569757190
 citation_bibtex: |-
   @article{wall2021lrg,
       author = {Wall, Emily and Narechania, Arpit and Coscia, Adam and Paden, Jamal and Endert, Alex},

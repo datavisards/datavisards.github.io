@@ -55,7 +55,8 @@
         {% include icon.html name='paper' %}<span>PDF</span>
       </a>
       {% endif %}
-      {% if pub.links %}{% include publication-links.html links=pub.links %}{% endif %}
+      {% if pub.links %}{% include publication-links.html links=pub.links except="twitter,linkedin,bluesky" %}{% endif %}
+      {% include publication-social.html links=pub.links %}
       {% include citation-copy-menu.html work=pub %}
     </div>
   </div>

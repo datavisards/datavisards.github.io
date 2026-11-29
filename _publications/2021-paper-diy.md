@@ -25,6 +25,9 @@ links:
     - url: https://youtu.be/itbddlIX_sA
   slides:
     - url: /assets/pdfs/slides/2021-slides-diy.pdf
+  twitter:
+    - label: X
+      url: https://x.com/arpitnarechania/status/1383460347013595141
 citation_bibtex: |-
   @article{narechania2021diy,
       author = {Narechania, Arpit and Fourney, Adam and Lee, Bongshin and Ramos, Gonzalo},

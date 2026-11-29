@@ -22,6 +22,15 @@ links:
     - url: https://youtu.be/eh1WVYl25Dk
   slides:
     - url: /assets/pdfs/slides/2025-slides-guidance-source-matters.pdf
+  twitter:
+    - label: X
+      url: https://x.com/arpitnarechania/status/1907833112412975446
+  linkedin:
+    - label: LinkedIn
+      url: https://www.linkedin.com/posts/narechania_thrilled-to-share-our-new-paper-presented-activity-7313599006452899840-85Zy
+  bluesky:
+    - label: Bluesky
+      url: https://bsky.app/profile/arpitnarechania.bsky.social/post/3llwd5wydo22v
 citation_bibtex: |-
   @inproceedings{narechania2025guidancesourcematters,
     author = {Narechania, Arpit and Endert, Alex and Sinha, Atanu R},

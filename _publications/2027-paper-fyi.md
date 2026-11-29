@@ -27,6 +27,15 @@ links:
     - url: https://github.com/datavisards/FYI
   system:
     - url: https://chromewebstore.google.com/detail/fyi/cpjamkkkkmfanaomalefamfndofdjdpe?authuser=1&hl=en&pli=1
+  twitter:
+    - label: X
+      url: https://x.com/DataVisards/status/2126690195856875618
+  linkedin:
+    - label: LinkedIn
+      url: https://www.linkedin.com/feed/update/urn:li:activity:7532050761988616193/
+  bluesky:
+    - label: Bluesky
+      url: https://bsky.app/profile/datavisards.bsky.social/post/3n3exjvo2ts2e
 citation_bibtex: |-
   @article{truong2026fyi,
     author = {Nguyen-Truong, Thinh and Du, Yuxuan and Konrad, Phongsakon Mark and Narechania, Arpit},

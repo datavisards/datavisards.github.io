@@ -33,6 +33,9 @@ links:
     - url: https://github.com/vitality-vis
   website:
     - url: https://vitality-vis.github.io/
+  twitter:
+    - label: X
+      url: https://x.com/profembwall/status/1449055886211698690
 citation_bibtex: |-
   @article{narechania2021vitality,
       author = {Narechania, Arpit and Karduni, Alireza and Wesslen, Ryan and Wall, Emily},

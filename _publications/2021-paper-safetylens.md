@@ -27,6 +27,9 @@ links:
     - url: /assets/pdfs/slides/2021-slides-safetylens.pdf
   demo:
     - url: https://ocular.cc.gatech.edu/safetylens/src/
+  twitter:
+    - label: X
+      url: https://x.com/arpitnarechania/status/1315443564642402305
 citation_bibtex: |-
   @article{narechania2020safetylens,
       author = {Narechania, Arpit and Qamar, Ahsan and Endert, Alex},

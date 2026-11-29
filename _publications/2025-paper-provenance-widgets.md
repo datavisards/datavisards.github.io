@@ -37,6 +37,12 @@ links:
     - url: https://www.npmjs.com/package/provenance-widgets/v/1.0.4
   website:
     - url: https://provenancewidgets.github.io
+  twitter:
+    - label: X
+      url: https://x.com/arpitnarechania/status/1840876131601563912
+  linkedin:
+    - label: LinkedIn
+      url: https://www.linkedin.com/posts/narechania_ieeevis-ieeevis2024-provenance-activity-7246635740560863232-PBLM
 citation_bibtex: |-
   @article{narechania2025provenancewidgets,
       author = {Narechania, Arpit and Odak, Kaustubh and El-Assady, Mennatallah and Endert, Alex},

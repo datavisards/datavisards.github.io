@@ -31,6 +31,9 @@ links:
     - url: https://github.com/lumos-vis
   website:
     - url: https://lumos-vis.github.io/
+  twitter:
+    - label: X
+      url: https://x.com/profembwall/status/1449055536230633473
 citation_bibtex: |-
   @article{narechania2021lumos,
       author = {Narechania, Arpit and Coscia, Adam and Wall, Emily and Endert, Alex},

@@ -16,8 +16,19 @@ abstract: >-
 links:
   video:
     - url: https://youtu.be/tb9lLB9w22Q
+  slides:
+    - url: /assets/pdfs/slides/2027-slides-poseforge.pdf
   code:
     - url: https://github.com/datavisards/PoseForge
+  twitter:
+    - label: X
+      url: https://x.com/DataVisards/status/2126689711230210165
+  linkedin:
+    - label: LinkedIn
+      url: https://www.linkedin.com/feed/update/urn:li:activity:7532050761988616193/
+  bluesky:
+    - label: Bluesky
+      url: https://bsky.app/profile/datavisards.bsky.social/post/3n3exhx5n6c2e
 citation_bibtex: |-
   @article{dash2026poseforge,
     author = {Dash, Shuvam Swapnil and Narechania, Arpit},

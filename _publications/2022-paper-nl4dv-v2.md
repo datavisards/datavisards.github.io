@@ -32,6 +32,12 @@ links:
     - url: https://pypi.org/project/nl4dv/2.1.0/
   website:
     - url: https://nl4dv.github.io/
+  twitter:
+    - label: X
+      url: https://x.com/arpitnarechania/status/1582782766508216340
+  linkedin:
+    - label: LinkedIn
+      url: https://www.linkedin.com/feed/update/urn:li:activity:6989973677933047808/
 citation_bibtex: |-
   @article{mitra2022conversational,
       author = {Mitra, Rishab and Narechania, Arpit and Endert, Alex and Stasko, John},

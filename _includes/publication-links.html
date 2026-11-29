@@ -1,5 +1,13 @@
+{% assign only_keys = include.only | default: "" | split: "," %}
+{% assign except_keys = include.except | default: "" | split: "," %}
 {% for link in include.links %}
   {% assign link_name = link[0] %}
+  {% assign show_link = true %}
+  {% if include.only %}
+    {% unless only_keys contains link_name %}{% assign show_link = false %}{% endunless %}
+  {% endif %}
+  {% if except_keys contains link_name %}{% assign show_link = false %}{% endif %}
+  {% if show_link %}
   {% assign link_items = link[1] %}
   {% assign item_count = link_items | size %}
   {% case link_name %}
@@ -7,7 +15,7 @@
     {% when 'pypi' %}{% assign link_label = 'PyPI' %}
     {% when 'vscode' %}{% assign link_label = 'VS Code Extension' %}
     {% when 'system' %}{% assign link_label = 'Chrome Extension' %}
-    {% when 'media' %}{% assign link_label = 'Media' %}
+    {% when 'media' %}{% assign link_label = 'Press' %}
     {% else %}{% assign link_label = link_name | replace: '-', ' ' | capitalize %}
   {% endcase %}
   {% if item_count == 1 %}
@@ -33,5 +41,6 @@
       {% endfor %}
     </div>
   </details>
+  {% endif %}
   {% endif %}
 {% endfor %}

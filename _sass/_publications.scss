@@ -134,6 +134,11 @@
     stroke-linejoin: round;
   }
 
+  svg.icon-brand {
+    fill: currentColor;
+    stroke: none;
+  }
+
   &:hover {
     border-color: $link-color;
     color: $link-color;
@@ -176,7 +181,8 @@
   top: calc(100% + 0.2rem);
   left: 0;
   z-index: 5;
-  min-width: max-content;
+  display: grid;
+  width: max-content;
   padding: 0.25rem;
   border: 1px solid $border-color;
   border-radius: 7px;
@@ -185,8 +191,10 @@
 
   a,
   button {
-    display: block;
-    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    box-sizing: border-box;
     padding: 0.4rem 0.55rem;
     border: 0;
     border-radius: 5px;
@@ -198,6 +206,17 @@
     text-align: left;
     white-space: nowrap;
     cursor: pointer;
+
+    svg {
+      width: 14px;
+      height: 14px;
+      flex: none;
+    }
+
+    svg.icon-brand {
+      fill: currentColor;
+      stroke: none;
+    }
 
     &:hover {
       background: color-mix(in srgb, $link-color 12%, var(--color-elevated));
@@ -629,74 +648,6 @@
   }
 }
 
-.course-list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-  margin-top: 0.25rem;
-}
-
-.course-card {
-  padding: 1rem 1.1rem;
-  border: 1px solid $border-color;
-  border-radius: 10px;
-  background: var(--color-elevated);
-}
-
-.course-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 1rem;
-  margin-bottom: 0.25rem;
-
-  h2 {
-    margin: 0;
-    padding: 0;
-    font-size: 1.15rem;
-  }
-}
-
-.course-level {
-  color: $grey-color;
-  font-size: $min-font-size;
-}
-
-.course-title {
-  margin: 0 0 0.7rem;
-  color: $text-color;
-}
-
-.course-offerings {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-
-  li {
-    padding: 0.45rem 0;
-    border-top: 1px solid $border-color;
-  }
-}
-
-.course-offering-main {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-  align-items: baseline;
-}
-
-.course-status {
-  color: $link-color;
-  font-size: $min-font-size;
-  font-weight: 600;
-}
-
-.course-tas {
-  margin: 0.2rem 0 0;
-  color: $grey-color;
-  font-size: $min-font-size;
-}
-
 @include media-query($on-laptop) {
   .publication-card {
     grid-template-columns: 1fr;
@@ -733,14 +684,6 @@
   .filter-panel-compact .filter-facets {
     grid-template-columns: 1fr;
     gap: 0.7rem;
-  }
-
-  .course-list {
-    grid-template-columns: 1fr;
-  }
-
-  .course-header {
-    flex-wrap: wrap;
   }
 
   .filter-toolbar {

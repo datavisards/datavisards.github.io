@@ -28,6 +28,15 @@ links:
     - url: https://exploropleth.github.io/exploropleth
   website:
     - url: https://exploropleth.github.io
+  twitter:
+    - label: X
+      url: https://x.com/arpitnarechania/status/1978061241022132241
+  linkedin:
+    - label: LinkedIn
+      url: https://www.linkedin.com/posts/narechania_gis-cartography-map-share-7383825352055492608-W1IY
+  bluesky:
+    - label: Bluesky
+      url: https://bsky.app/profile/arpitnarechania.bsky.social/post/3m35nfftbgs2j
 citation_bibtex: |-
   @article{narechania2025exploropleth,
     author = {Arpit Narechania and Alex Endert and Clio Andris},

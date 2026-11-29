@@ -1,0 +1,23 @@
+{% assign links = include.links %}
+{% if links.twitter or links.linkedin or links.bluesky %}
+<details class="link-menu">
+  <summary class="icon-button">
+    {% include icon.html name='social' %}<span>Social Media</span>
+  </summary>
+  <div class="link-menu-panel">
+    {% assign social_keys = "twitter|linkedin|bluesky" | split: "|" %}
+    {% for key in social_keys %}
+      {% assign items = links[key] %}
+      {% for item in items %}
+        {% case key %}
+          {% when 'twitter' %}{% assign social_label = 'X' %}
+          {% when 'linkedin' %}{% assign social_label = 'LinkedIn' %}
+          {% when 'bluesky' %}{% assign social_label = 'Bluesky' %}
+        {% endcase %}
+        {% if item.label %}{% assign social_label = item.label %}{% endif %}
+    <a href="{{ item.url }}" target="_blank" rel="noopener">{% include icon.html name=key %}<span>{{ social_label }}</span></a>
+      {% endfor %}
+    {% endfor %}
+  </div>
+</details>
+{% endif %}

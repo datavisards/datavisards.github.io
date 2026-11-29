@@ -22,6 +22,15 @@ links:
       url: https://www.cc.gatech.edu/news/phd-graduate-follows-footsteps-advisor-receiving-dissertation-award
     - label: HKUST
       url: https://seng.hkust.edu.hk/news/20251203/prof-arpit-narechania-received-ieee-vgtc-visualization-dissertation-award
+  twitter:
+    - label: X
+      url: https://x.com/arpitnarechania/status/1988580298377048372
+  linkedin:
+    - label: LinkedIn
+      url: https://www.linkedin.com/posts/narechania_ieeevis-activity-7394351068496805888-2PS7
+  bluesky:
+    - label: Bluesky
+      url: https://bsky.app/profile/arpitnarechania.bsky.social/post/3m5gmpgigt225
 citation_bibtex: |-
   @phdthesis{narechania2024guidance,
     author = {Narechania, Arpit Ajay},

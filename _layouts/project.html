@@ -35,7 +35,8 @@ layout: default
         {% include icon.html name='paper' %}<span>PDF</span>
       </a>
       {% endif %}
-      {% if page.links %}{% include publication-links.html links=page.links %}{% endif %}
+      {% if page.links %}{% include publication-links.html links=page.links except="twitter,linkedin,bluesky" %}{% endif %}
+      {% include publication-social.html links=page.links %}
     </div>
   </header>
 

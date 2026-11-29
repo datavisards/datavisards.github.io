@@ -34,6 +34,12 @@ links:
     - url: https://pypi.org/project/nl4dv/3.0.0/
   website:
     - url: https://nl4dv.github.io/
+  twitter:
+    - label: X
+      url: https://x.com/arpitnarechania/status/1835700082399695070
+  linkedin:
+    - label: LinkedIn
+      url: https://www.linkedin.com/posts/narechania_vegalite-nlp-gpt-activity-7241475775697145857-s3hR
 citation_bibtex: |-
   @misc{sah2024nl4dvllm,
       author = {Subham Sah and Rishab Mitra and Arpit Narechania and Alex Endert and John Stasko and Wenwen Dou},

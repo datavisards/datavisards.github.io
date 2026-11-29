@@ -28,7 +28,7 @@ Optional: `equal_contributors`, `tags`, `recognitions`, `doi`, `pdf`, `links`. O
 
 `type`: Journal, Conference, Short paper, Workshop, Demo, Poster, Preprint, Dissertation, Dataset, Patent.
 
-`links` keys: `video`, `talk`, `slides`, `poster`, `demo`, `dataset`, `code`, `npm`, `pypi`, `website`, `system`, `vscode`, `media`. Each value is a list of `{url}` maps. Add `label` when one key has several URLs.
+`links` keys: `video`, `talk`, `slides`, `poster`, `demo`, `dataset`, `code`, `npm`, `pypi`, `website`, `system`, `vscode`, `media`, `twitter`, `linkedin`, `bluesky`. Each value is a list of `{url}` maps. Add `label` when one key has several URLs. `media` is shown as Press. `twitter`, `linkedin`, and `bluesky` open from a Social Media menu; use `label: X` on `twitter`.
 
 ```md
 ---

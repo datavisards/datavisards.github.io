@@ -30,6 +30,9 @@ links:
     - url: https://youtu.be/AM6w_3Y1MIQ
   slides:
     - url: /assets/pdfs/slides/2023-slides-datapilot.pdf
+  twitter:
+    - label: X
+      url: https://x.com/arpitnarechania/status/1633820625801183234
 citation_bibtex: |-
   @inproceedings{narechania2023datapilot,
       author = {Narechania, Arpit and Du, Fan and Sinha, Atanu R and Rossi, Ryan and Hoffswell, Jane and Guo, Shunan and Koh, Eunyee and Navathe, Shamkant B and Endert, Alex},
