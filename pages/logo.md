@@ -26,7 +26,7 @@ parts:
 
 <h1 class="visually-hidden">Logo</h1>
 
-<p class="lead">Our lab builds tools that help people see, interact with, and reason with data. Our logo attempts to showcase that in one picture.</p>
+<p class="lead">Our lab builds tools that help people see patterns in data, interact with technology, and reason about complex decisions. Our logo attempts to showcase that in one picture.</p>
 
 <div class="logo-explorer" data-logo-explorer>
   <div class="logo-stage">
