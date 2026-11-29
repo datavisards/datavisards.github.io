@@ -1,11 +1,11 @@
-<svg width="345" height="328" viewBox="0 0 345 328" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M25 262C87.1095 218.721 88.7897 164 128.19 164C167.589 164 196.471 249.51 293 249.51" stroke-width="20" stroke-linecap="round" stroke="#D72D2D"/>
-<path d="M38 262C95.9237 245.097 141.5 134 174.645 134C207.79 134 238.122 227.677 289 250.5" stroke-width="20" stroke-linecap="round" stroke="#39A76E"/>
-<path d="M24.5 241C147 158.5 159.459 276.747 293 258.5" stroke-width="20" stroke-linecap="round" stroke="#FFE863"/>
-<path d="M269 114.888C261.702 94.3256 222.945 53 195.312 53C123 53 85.5 224 14 262" stroke-width="20" stroke-linecap="round" stroke="#1D72B4"/>
-<path d="M267.501 113.999C189 68.5 236.499 195 309.001 257.999" stroke-width="20" stroke-linecap="round" stroke="#1D72B4"/>
-<path d="M308.668 155.604L295.845 116.09C294.686 113.145 291.161 112.831 290.205 115.588L284.782 128.605C283.888 130.658 282.353 131.941 280.176 132.458L267.75 136.326C264.805 137.484 264.491 141.009 267.185 142.671L304.124 158.752C306.819 160.413 309.827 158.549 308.668 155.604Z" fill="#E5A924" stroke-width="3" stroke-linejoin="round" stroke="#E5A924"/>
-<path d="M319.368 154.723L327.832 156.301" stroke-width="5.5" stroke-linecap="round" stroke="#E5A924"/>
-<path d="M313.644 166.094L319.414 172.525" stroke-width="5.5" stroke-linecap="round" stroke="#E5A924"/>
-<path d="M303.395 167.569L301.796 175.319" stroke-width="5.5" stroke-linecap="round" stroke="#E5A924"/>
+<svg width="392" height="392" viewBox="0 0 392 392" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M53 301C115.109 257.721 116.79 203 156.19 203C195.589 203 224.471 288.51 321 288.51" stroke-width="20" stroke-linecap="round" stroke="#D72D2D"/>
+<path d="M66 301C123.924 284.097 169.5 173 202.645 173C235.79 173 266.122 266.677 317 289.5" stroke-width="20" stroke-linecap="round" stroke="#39A76E"/>
+<path d="M52.5 280C175 197.5 187.459 315.747 321 297.5" stroke-width="20" stroke-linecap="round" stroke="#FFE863"/>
+<path d="M297 153.888C289.702 133.326 250.945 92 223.312 92C151 92 113.5 263 42 301" stroke-width="20" stroke-linecap="round" stroke="#1D72B4"/>
+<path d="M295.501 152.999C217 107.5 264.499 234 337.001 296.999" stroke-width="20" stroke-linecap="round" stroke="#1D72B4"/>
+<path d="M336.666 194.604L323.843 155.09C322.684 152.145 319.159 151.831 318.203 154.588L312.78 167.605C311.886 169.658 310.351 170.941 308.174 171.458L295.748 175.326C292.803 176.484 292.489 180.009 295.183 181.671L332.122 197.752C334.817 199.413 337.825 197.549 336.666 194.604Z" fill="#E5A924" stroke-width="3" stroke-linejoin="round" stroke="#E5A924"/>
+<path d="M347.366 193.723L355.83 195.301" stroke-width="5.5" stroke-linecap="round" stroke="#E5A924"/>
+<path d="M341.644 205.095L347.414 211.526" stroke-width="5.5" stroke-linecap="round" stroke="#E5A924"/>
+<path d="M331.393 206.569L329.794 214.319" stroke-width="5.5" stroke-linecap="round" stroke="#E5A924"/>
 </svg>
