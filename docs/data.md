@@ -90,16 +90,16 @@ Images: `assets/images/photos/`.
 
 ## Courses (`courses.yml`)
 
-`term_key` is `YYYYMM` for the offering.
+`level` is `Postgraduate` or `Undergraduate` and places the course in that column. Cards in a column are ordered by the latest `term_key` (`YYYYMM`), newest first. Optional `note` is a short line under the course title.
 
 ```yaml
 - code: COMP 6411D
   title: Data Visualization
   level: Postgraduate
+  note: Offered twice, then became the regular course COMP 5411.
   offerings:
     - term: Fall 2026
       term_key: 202609
-      status: upcoming
       tas:
         - Name
 ```
