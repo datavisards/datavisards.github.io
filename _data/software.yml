@@ -4,6 +4,9 @@
   image: /assets/images/software/fyi.png
   demo: https://fyi.datavisards-hkust.workers.dev/app
   code: https://github.com/datavisards/FYI
+  package:
+    label: Chrome Extension
+    url: https://chromewebstore.google.com/detail/fyi/cpjamkkkkmfanaomalefamfndofdjdpe?authuser=1&hl=en&pli=1
 
 - name: PoseForge
   description: Analyze cricket batting technique from video footage.

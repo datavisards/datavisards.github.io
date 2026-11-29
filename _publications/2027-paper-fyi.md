@@ -25,6 +25,8 @@ links:
     - url: https://fyi.datavisards-hkust.workers.dev/app
   code:
     - url: https://github.com/datavisards/FYI
+  system:
+    - url: https://chromewebstore.google.com/detail/fyi/cpjamkkkkmfanaomalefamfndofdjdpe?authuser=1&hl=en&pli=1
 citation_bibtex: |-
   @article{truong2026fyi,
     author = {Nguyen-Truong, Thinh and Du, Yuxuan and Konrad, Phongsakon Mark and Narechania, Arpit},
