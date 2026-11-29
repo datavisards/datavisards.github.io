@@ -104,20 +104,6 @@ Images: `assets/images/photos/`.
         - Name
 ```
 
-## Logo (`logo.yml`)
-
-Each `parts` entry is a hoverable line; `id` must match a `data-part` group in `_includes/logo-mark.html` (`visards`, `wand`, `a`, `black`). The mark is split into stacked SVG layers so the hover glow can use a CSS `drop-shadow` on HTML wrappers — Safari does not apply CSS filters to inner SVG `<g>` elements. 
-
-```yaml
-parts:
-  - id: wand
-    label: The wand
-    html: A magic wand...
-  - id: a
-    label: The A
-    html: The "A" in "Visards" is designed with...
-```
-
 ## Sponsors (`sponsors.yml`)
 
 Logos: `assets/images/sponsors/`.

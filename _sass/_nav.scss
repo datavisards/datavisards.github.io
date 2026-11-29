@@ -53,10 +53,20 @@ nav {
     max-width: min(14rem, 52vw);
     overflow: visible;
   }
+
+  .site-logo--dark {
+    display: none;
+  }
 }
 
-[data-theme="dark"] .site-logo path[stroke="#253754"] {
-  stroke: #fafafa;
+[data-theme="dark"] nav {
+  .site-logo--light {
+    display: none;
+  }
+
+  .site-logo--dark {
+    display: block;
+  }
 }
 
 .site-nav-links {
@@ -143,6 +153,22 @@ nav {
     }
   }
 
+  .footer-story {
+    display: block;
+    line-height: 0;
+
+    img {
+      display: block;
+      height: 2.6rem;
+      width: auto;
+    }
+
+    &:hover {
+      text-decoration: none;
+      opacity: 0.85;
+    }
+  }
+
   .footer-social {
     display: grid;
     gap: 0.3rem;
@@ -204,9 +230,9 @@ nav {
 
 .footer-marks {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
+  flex-direction: column;
   align-items: center;
+  gap: 0.55rem;
 }
 
 .footer-brand,

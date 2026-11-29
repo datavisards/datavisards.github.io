@@ -387,6 +387,17 @@
     });
   }
 
+  function initLogoAcronym(el) {
+    var items = el.querySelectorAll(".logo-acronym-item");
+    if (items.length < 2) return;
+    var index = 0;
+    setInterval(function () {
+      items[index].classList.remove("is-active");
+      index = (index + 1) % items.length;
+      items[index].classList.add("is-active");
+    }, 3000);
+  }
+
   function initLogoExplorer(root) {
     var canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     var partCards = Array.prototype.slice.call(root.querySelectorAll(".logo-story-card[data-part]"));
@@ -418,13 +429,11 @@
       else clearActive();
     }
 
-    var mark = root.querySelector(".logo-mark-stack") || root.querySelector(".logo-mark");
-    if (mark) {
+    root.querySelectorAll(".logo-mark-stack").forEach(function (mark) {
       mark.addEventListener("pointerdown", function (event) {
         event.preventDefault();
       });
-    }
-
+    });
     if (canHover) {
       root.querySelectorAll("[data-part]").forEach(function (el) {
         el.addEventListener("pointerenter", function () { applyActive(activeFromNode(el)); });
@@ -458,7 +467,23 @@
   document.querySelectorAll("[data-theme-toggle]").forEach(initThemeToggle);
   document.querySelectorAll("[data-filter-root]").forEach(initFilters);
   document.querySelectorAll("[data-photo-carousel]").forEach(initPhotoCarousel);
-  document.querySelectorAll("[data-logo-explorer]").forEach(initLogoExplorer);
+  document.querySelectorAll("[data-logo-acronym]").forEach(initLogoAcronym);
+  document.querySelectorAll("[data-logo-explorer]").forEach(function (root) {
+    var figures = Array.prototype.slice.call(root.querySelectorAll("[data-logo-mark]"));
+    Promise.all(figures.map(function (figure) {
+      return fetch(figure.getAttribute("data-logo-mark"))
+        .then(function (response) {
+          if (!response.ok) throw new Error("logo");
+          return response.text();
+        })
+        .then(function (html) {
+          figure.innerHTML = html;
+        })
+        .catch(function () {});
+    })).then(function () {
+      initLogoExplorer(root);
+    });
+  });
   initGithubStars();
 
   document.querySelectorAll("[data-copy-target]").forEach(function (button) {

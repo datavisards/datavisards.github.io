@@ -1,13 +1,15 @@
-$logo-houses: (
-  gryffindor: #d72d2d,
-  slytherin: #39a76e,
-  hufflepuff: #edb254,
-  ravenclaw: #2e67ad,
+$logo-lines: (
+  "yellow": #ffe863,
+  "red": #d72d2d,
+  "green": #39a76e,
+  "blue": #1d72b4,
 );
 
-$logo-wand: #e5a924;
-$logo-star: #e5a924;
-$logo-ink: #253754;
+$logo-cursor: #e5a924;
+$logo-ink: #323232;
+$logo-ink-dark: #fafafa;
+$logo-paper: #ffffff;
+$logo-paper-dark: #1a1a1a;
 
 .logo .page-content {
   padding-bottom: 2.5rem;
@@ -18,15 +20,69 @@ $logo-ink: #253754;
 }
 
 .logo-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+  gap: 0.75rem;
+}
+
+.logo-tile {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 2.4rem 1.6rem 2rem;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+  padding: 0.9rem 1.25rem 1.75rem;
   border: 1px solid $border-color;
   border-radius: 12px;
-  background: #fff;
+  background: $logo-paper;
   overflow: visible;
   transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.logo-tile-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  margin: 0 0 1.25rem;
+  font-size: 0.75rem;
+  line-height: 1.3;
+}
+
+.logo-tile-name {
+  color: $logo-ink;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.logo-tile-use {
+  color: rgba($logo-ink, 0.55);
+}
+
+.logo-figure {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+
+  > * {
+    width: 100%;
+  }
+
+  img {
+    display: block;
+    height: auto;
+  }
+}
+
+// Sized so the hat matches the A of the wordmark beside it.
+.logo-tile--icon .logo-figure > * {
+  width: 86%;
+}
+
+.logo-img-dark {
+  display: none;
 }
 
 .logo-mark-stack {
@@ -69,6 +125,11 @@ $logo-ink: #253754;
   height: 100%;
 }
 
+.logo-layer--letters path,
+.logo-layer--i path {
+  transition: stroke 0.3s ease;
+}
+
 .logo-part {
   cursor: pointer;
   pointer-events: auto;
@@ -79,10 +140,6 @@ $logo-ink: #253754;
   &:focus-visible {
     outline: none;
   }
-}
-
-.logo-star {
-  transition: opacity 0.22s ease, filter 0.22s ease;
 }
 
 .logo-hint {
@@ -122,22 +179,21 @@ $logo-ink: #253754;
   line-height: 1.3;
 }
 
-.logo-story-card[data-part="wand"] .logo-story-label {
-  color: $logo-wand;
-}
-
-.logo-story-card[data-part="black"] .logo-story-label {
-  color: $logo-ink;
-}
-
-.logo-story-card[data-part="a"] .logo-story-label {
+.logo-story-card[data-part="lines"] .logo-story-label {
   background-image: linear-gradient(
     90deg,
-    map-get($logo-houses, gryffindor) 0 25%,
-    map-get($logo-houses, slytherin) 25% 50%,
-    map-get($logo-houses, hufflepuff) 50% 75%,
-    map-get($logo-houses, ravenclaw) 75% 100%
+    map-get($logo-lines, "yellow") 0 25%,
+    map-get($logo-lines, "red") 25% 50%,
+    map-get($logo-lines, "green") 50% 75%,
+    map-get($logo-lines, "blue") 75% 100%
   );
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 100% 2px;
+}
+
+.logo-label-mark {
+  background-image: linear-gradient($logo-cursor, $logo-cursor);
   background-position: 0 100%;
   background-repeat: no-repeat;
   background-size: 100% 2px;
@@ -151,9 +207,28 @@ $logo-ink: #253754;
   line-height: 1.5;
 }
 
-@each $house, $color in $logo-houses {
-  .logo-house--#{$house} {
-    color: $color;
+.logo-acronym {
+  display: grid;
+  margin-top: 0.4rem;
+  color: $grey-color;
+  font-size: 0.975rem;
+  line-height: 1.5;
+
+  b {
+    color: var(--color-heading);
+    font-weight: 700;
+  }
+}
+
+.logo-acronym-item {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translateY(0.3em);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+
+  &.is-active {
+    opacity: 1;
+    transform: none;
   }
 }
 
@@ -170,97 +245,128 @@ $logo-ink: #253754;
   filter: $shadow;
 }
 
-.logo-explorer[data-active-part="visards"] {
-  .logo-stage {
+.logo-explorer[data-active-part="logo"] {
+  .logo-tile--icon {
     border-color: color-mix(in srgb, $accent-color 45%, $border-color);
     box-shadow: var(--shadow-card);
   }
 
-  .logo-story-card[data-part="visards"] {
+  .logo-tile--wordmark .logo-part {
+    opacity: 0.12;
+  }
+
+  .logo-story-card[data-part="logo"] {
     @include logo-story-active;
   }
 }
 
-.logo-explorer[data-active-part="wand"] {
-  .logo-part[data-part="black"]:not(.logo-i),
-  .logo-part[data-part="a"] {
+.logo-explorer[data-active-part="cursor"] {
+  .logo-part[data-part="word"]:not(.logo-i),
+  .logo-part[data-part="lines"] {
     opacity: 0.12;
   }
 
-  .logo-layer--wand {
-    @include logo-glow($logo-wand, 0.48);
+  .logo-layer--cursor {
+    @include logo-glow($logo-cursor, 0.48);
   }
 
   .logo-layer--i {
     @include logo-glow($logo-ink, 0.48);
   }
 
-  .logo-story-card[data-part="wand"] {
+  .logo-story-card[data-part="cursor"] {
     @include logo-story-active;
   }
 }
 
-.logo-explorer[data-active-part="a"] {
-  .logo-part[data-part="black"],
-  .logo-part[data-part="wand"] {
+.logo-explorer[data-active-part="lines"] {
+  .logo-part[data-part="word"],
+  .logo-part[data-part="cursor"] {
     opacity: 0.16;
   }
 
-  @each $house, $color in $logo-houses {
-    .logo-layer--a-#{$house} {
+  @each $line, $color in $logo-lines {
+    .logo-layer--line-#{"" + $line} {
       @include logo-glow($color, 0.48);
     }
   }
 
-  .logo-layer--star {
-    @include logo-glow($logo-star, 0.48);
-  }
-
-  .logo-story-card[data-part="a"] {
+  .logo-story-card[data-part="lines"] {
     @include logo-story-active;
   }
 }
 
-.logo-explorer[data-active-part="black"] {
-  .logo-part[data-part="a"],
-  .logo-part[data-part="wand"] {
+.logo-explorer[data-active-part="word"] {
+  .logo-part[data-part="lines"],
+  .logo-part[data-part="cursor"] {
     opacity: 0.12;
   }
 
-  .logo-layer--black,
+  .logo-layer--letters,
   .logo-layer--i {
     @include logo-glow($logo-ink, 0.48);
   }
 
-  .logo-story-card[data-part="black"] {
+  .logo-story-card[data-part="word"] {
     @include logo-story-active;
   }
 }
 
 [data-theme="dark"] {
-  .logo-story-card[data-part="black"] .logo-story-label {
-    color: var(--color-heading);
+  .logo-tile {
+    background: $logo-paper-dark;
+  }
+
+  .logo-tile-name {
+    color: $logo-ink-dark;
+  }
+
+  .logo-tile-use {
+    color: rgba($logo-ink-dark, 0.55);
+  }
+
+  .logo-img-light {
+    display: none;
+  }
+
+  .logo-img-dark {
+    display: block;
+  }
+
+  .logo-layer--letters path,
+  .logo-layer--i path {
+    stroke: $logo-ink-dark;
+  }
+
+  .logo-explorer[data-active-part="cursor"] .logo-layer--i,
+  .logo-explorer[data-active-part="word"] .logo-layer--letters,
+  .logo-explorer[data-active-part="word"] .logo-layer--i {
+    @include logo-glow($logo-ink-dark, 0.45);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .logo-part,
-  .logo-star,
-  .logo-stage,
+  .logo-tile,
   .logo-layer,
+  .logo-layer--letters path,
+  .logo-layer--i path,
+  .logo-acronym-item,
   .logo-story-card {
     transition: none;
   }
 }
 
-@include media-query($on-laptop) {
-  .logo-stage {
-    padding: 1.8rem 1.15rem 1.5rem;
-  }
-}
-
 @include media-query($on-palm) {
   .logo-stage {
-    padding: 1.25rem 0.85rem 1.1rem;
+    grid-template-columns: 1fr;
+  }
+
+  .logo-tile {
+    padding-bottom: 1.4rem;
+  }
+
+  .logo-tile--icon .logo-figure > * {
+    width: 45%;
   }
 }
