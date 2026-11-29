@@ -30,23 +30,23 @@ parts:
 
 <div class="logo-explorer" data-logo-explorer>
   <div class="logo-stage">
-    <figure class="logo-tile logo-tile--icon" data-part="logo">
-      <figcaption class="logo-tile-caption">
-        <span class="logo-tile-name">Logo</span>
-      </figcaption>
-      <div class="logo-figure" data-logo-mark="{{ '/assets/images/logos/logo.html' | relative_url }}">
-        <img src="{{ '/assets/images/logos/logo.svg' | relative_url }}" alt="Visards logo">
-      </div>
-    </figure>
-    <figure class="logo-tile logo-tile--wordmark">
-      <figcaption class="logo-tile-caption">
-        <span class="logo-tile-name">Wordmark</span>
-      </figcaption>
-      <div class="logo-figure" data-logo-mark="{{ '/assets/images/logos/branding.html' | relative_url }}">
-        <img class="logo-img-light" src="{{ '/assets/images/logos/wordmark.svg' | relative_url }}" alt="Visards">
-        <img class="logo-img-dark" src="{{ '/assets/images/logos/wordmark-dark.svg' | relative_url }}" alt="Visards">
-      </div>
-    </figure>
+    <div class="logo-stage-item">
+      <p class="logo-tile-name">Logo</p>
+      <figure class="logo-tile logo-tile--icon" data-part="logo">
+        <div class="logo-figure" data-logo-mark="{{ '/assets/images/logos/logo.html' | relative_url }}">
+          <img src="{{ '/assets/images/logos/logo.svg' | relative_url }}" alt="Visards logo">
+        </div>
+      </figure>
+    </div>
+    <div class="logo-stage-item">
+      <p class="logo-tile-name">Wordmark</p>
+      <figure class="logo-tile logo-tile--wordmark">
+        <div class="logo-figure" data-logo-mark="{{ '/assets/images/logos/branding.html' | relative_url }}">
+          <img class="logo-img-light" src="{{ '/assets/images/logos/wordmark.svg' | relative_url }}" alt="Visards">
+          <img class="logo-img-dark" src="{{ '/assets/images/logos/wordmark-dark.svg' | relative_url }}" alt="Visards">
+        </div>
+      </figure>
+    </div>
   </div>
 
   <p class="logo-hint">{{ page.hint }}</p>
