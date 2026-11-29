@@ -52,7 +52,7 @@ Homepage theme cards. `title` is the publication `tags` value. `color`: violet, 
 
 ## News (`news.yml`)
 
-Newest first. `categories` keys: `Milestones`, `Conference`, `Publications`, `Talks`, `Awards` (see `news_categories.yml`).
+Newest first. `categories` keys: `Milestones`, `Conference`, `Publications`, `Talks`, `Awards`.
 
 ```yaml
 - date: 2026-11-09
