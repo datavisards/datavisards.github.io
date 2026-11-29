@@ -1,10 +1,10 @@
 - code: COMP 6411D
   title: Data Visualization
   level: Postgraduate
+  note: Offered twice, then became the regular course COMP 5411.
   offerings:
     - term: Fall 2026
       term_key: 202609
-      # status: upcoming
       tas:
         - Fengjie Wang
         - Ye Yilin (Ivonne)
@@ -14,10 +14,25 @@
         - Kangyu Yuan
         - Wenshou Zhang
 
+- code: COMP 5411
+  title: Data Visualization
+  level: Postgraduate
+  offerings:
+    - term: Fall 2027
+      term_key: 202709
+      status: upcoming
+      tas:
+        - TBD
+
 - code: COMP 4462
   title: Data Visualization
   level: Undergraduate
   offerings:
+    - term: Spring 2027
+      term_key: 202702
+      status: upcoming
+      tas:
+        - TBD
     - term: Spring 2026
       term_key: 202602
       tas:
