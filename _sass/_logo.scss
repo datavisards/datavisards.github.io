@@ -1,0 +1,385 @@
+$logo-lines: (
+  "yellow": #ffe863,
+  "red": #d72d2d,
+  "green": #39a76e,
+  "blue": #1d72b4,
+);
+
+$logo-cursor: #e5a924;
+$logo-ink: #323232;
+$logo-ink-dark: #fafafa;
+$logo-paper: #ffffff;
+$logo-paper-dark: #1a1a1a;
+
+.logo .page-content {
+  padding-bottom: 2.5rem;
+}
+
+.logo-explorer {
+  width: 100%;
+}
+
+.logo-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+  gap: 0.75rem;
+}
+
+.logo-stage-item {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.logo-tile {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+  padding: 1.25rem 1.25rem 1.75rem;
+  border: 1px solid $border-color;
+  border-radius: 12px;
+  background: $logo-paper;
+  overflow: visible;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.logo-tile-name {
+  margin: 0 0 0.4rem;
+  padding-left: 0.3em;
+  color: $grey-color;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.logo-tile-use {
+  color: rgba($logo-ink, 0.55);
+}
+
+.logo-figure {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+
+  > * {
+    width: 100%;
+  }
+
+  img {
+    display: block;
+    height: auto;
+  }
+}
+
+// Sized so the hat matches the A of the wordmark beside it.
+.logo-tile--icon .logo-figure > * {
+  width: 86%;
+}
+
+.logo-img-dark {
+  display: none;
+}
+
+.logo-mark-stack {
+  position: relative;
+  width: 100%;
+  overflow: visible;
+}
+
+.logo-layer {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  pointer-events: none;
+  transition: filter 0.22s ease;
+}
+
+.logo-layer:not(:first-child) {
+  position: absolute;
+  inset: 0;
+}
+
+.logo-mark {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+
+  &:focus,
+  &:focus-visible,
+  *:focus,
+  *:focus-visible {
+    outline: none;
+  }
+}
+
+.logo-layer:not(:first-child) .logo-mark {
+  height: 100%;
+}
+
+.logo-layer--letters path,
+.logo-layer--i path {
+  transition: stroke 0.3s ease;
+}
+
+.logo-part {
+  cursor: pointer;
+  pointer-events: auto;
+  transition: opacity 0.22s ease;
+  -webkit-tap-highlight-color: transparent;
+
+  &:focus,
+  &:focus-visible {
+    outline: none;
+  }
+}
+
+.logo-hint {
+  margin: 0.85rem 0 0.75rem;
+  color: $grey-color;
+  font-size: 0.9375rem;
+}
+
+.logo-story {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.logo-story-card {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0.85rem 1rem;
+  -webkit-appearance: none;
+  appearance: none;
+  border: 1px solid $border-color;
+  border-radius: 10px;
+  background: var(--color-elevated);
+  box-shadow: none;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+  touch-action: manipulation;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+
+  &,
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  &:hover,
+  &:active,
+  &:focus {
+    background: var(--color-elevated);
+  }
+
+  &:focus:not(:focus-visible) {
+    outline: none;
+  }
+}
+
+.logo-story-label {
+  display: inline-block;
+  margin: 0 0 0.2rem;
+  color: var(--color-heading);
+  font-size: 0.95rem;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.logo-story-card[data-part="lines"] .logo-story-label {
+  background-image: linear-gradient(
+    90deg,
+    map-get($logo-lines, "yellow") 0 25%,
+    map-get($logo-lines, "red") 25% 50%,
+    map-get($logo-lines, "green") 50% 75%,
+    map-get($logo-lines, "blue") 75% 100%
+  );
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 100% 2px;
+}
+
+.logo-label-mark {
+  background-image: linear-gradient($logo-cursor, $logo-cursor);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 100% 2px;
+}
+
+.logo-story-copy {
+  display: block;
+  margin: 0;
+  color: $text-color;
+  font-size: 0.975rem;
+  line-height: 1.5;
+}
+
+.logo-acronym {
+  display: grid;
+  margin-top: 0.4rem;
+  color: $grey-color;
+  font-size: 0.975rem;
+  line-height: 1.5;
+
+  b {
+    color: var(--color-heading);
+    font-weight: 700;
+  }
+}
+
+.logo-acronym-item {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translateY(0.3em);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+
+  &.is-active {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@mixin logo-story-active {
+  z-index: 1;
+  border-color: color-mix(in srgb, $accent-color 45%, $border-color);
+  box-shadow: var(--shadow-card);
+  transform: translateY(-1px);
+}
+
+@mixin logo-glow($color, $alpha) {
+  $shadow: drop-shadow(0 0 8px rgba($color, $alpha));
+  -webkit-filter: $shadow;
+  filter: $shadow;
+}
+
+.logo-explorer[data-active-part="logo"] {
+  .logo-tile--icon {
+    border-color: color-mix(in srgb, $accent-color 45%, $border-color);
+    box-shadow: var(--shadow-card);
+  }
+
+  .logo-tile--wordmark .logo-part {
+    opacity: 0.12;
+  }
+
+  .logo-story-card[data-part="logo"] {
+    @include logo-story-active;
+  }
+}
+
+.logo-explorer[data-active-part="cursor"] {
+  .logo-part[data-part="word"]:not(.logo-i),
+  .logo-part[data-part="lines"] {
+    opacity: 0.12;
+  }
+
+  .logo-layer--cursor {
+    @include logo-glow($logo-cursor, 0.48);
+  }
+
+  .logo-layer--i {
+    @include logo-glow($logo-ink, 0.48);
+  }
+
+  .logo-story-card[data-part="cursor"] {
+    @include logo-story-active;
+  }
+}
+
+.logo-explorer[data-active-part="lines"] {
+  .logo-part[data-part="word"],
+  .logo-part[data-part="cursor"] {
+    opacity: 0.16;
+  }
+
+  @each $line, $color in $logo-lines {
+    .logo-layer--line-#{"" + $line} {
+      @include logo-glow($color, 0.48);
+    }
+  }
+
+  .logo-story-card[data-part="lines"] {
+    @include logo-story-active;
+  }
+}
+
+.logo-explorer[data-active-part="word"] {
+  .logo-part[data-part="lines"],
+  .logo-part[data-part="cursor"] {
+    opacity: 0.12;
+  }
+
+  .logo-layer--letters,
+  .logo-layer--i {
+    @include logo-glow($logo-ink, 0.48);
+  }
+
+  .logo-story-card[data-part="word"] {
+    @include logo-story-active;
+  }
+}
+
+[data-theme="dark"] {
+  .logo-tile {
+    background: $logo-paper-dark;
+  }
+
+  .logo-tile-use {
+    color: rgba($logo-ink-dark, 0.55);
+  }
+
+  .logo-img-light {
+    display: none;
+  }
+
+  .logo-img-dark {
+    display: block;
+  }
+
+  .logo-layer--letters path,
+  .logo-layer--i path {
+    stroke: $logo-ink-dark;
+  }
+
+  .logo-explorer[data-active-part="cursor"] .logo-layer--i,
+  .logo-explorer[data-active-part="word"] .logo-layer--letters,
+  .logo-explorer[data-active-part="word"] .logo-layer--i {
+    @include logo-glow($logo-ink-dark, 0.45);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-part,
+  .logo-tile,
+  .logo-layer,
+  .logo-layer--letters path,
+  .logo-layer--i path,
+  .logo-acronym-item,
+  .logo-story-card {
+    transition: none;
+  }
+}
+
+@include media-query($on-palm) {
+  .logo-stage {
+    grid-template-columns: 1fr;
+  }
+
+  .logo-tile {
+    padding-bottom: 1.4rem;
+  }
+
+  .logo-tile--icon .logo-figure > * {
+    width: 45%;
+  }
+}
