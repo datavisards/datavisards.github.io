@@ -1,3 +1,5 @@
+// Lets the header hide the mobile menu before first paint (site.js wires the button).
+document.documentElement.classList.add("js-nav");
 (function () {
   "use strict";
 

@@ -1,12 +1,25 @@
 {% assign current = page.url | remove: 'index.html' %}
 
-<nav aria-label="Main navigation">
-  <a class="site-title" href="{{ '/' | relative_url }}" aria-label="{{ site.title }}">
-    <img class="site-logo site-logo--light" src="{{ '/assets/images/logos/wordmark.svg' | relative_url }}" alt="DataVisards logo light">
-    <img class="site-logo site-logo--dark" src="{{ '/assets/images/logos/wordmark-dark.svg' | relative_url }}" alt="DataVisards logo dark">
+<nav class="site-nav" aria-label="Main navigation" data-site-nav>
+  {%- comment -%}
+    Full name in the header on every page (logo guide: "website header").
+  {%- endcomment -%}
+  <a class="site-title" href="{{ '/' | relative_url }}" aria-label="{{ site.title }} home">
+    <img class="site-logo site-logo--light" src="{{ '/assets/images/logos/wordmark.svg' | relative_url }}" alt="Data Visards" width="330" height="54">
+    <img class="site-logo site-logo--dark" src="{{ '/assets/images/logos/wordmark-dark.svg' | relative_url }}" alt="Data Visards" width="330" height="54">
   </a>
 
-  <div class="site-nav-links">
+  <div class="site-nav-actions">
+    <button class="site-nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav-links" data-site-nav-toggle>
+      <span class="site-nav-toggle-bars" aria-hidden="true"></span>
+      <span class="site-nav-toggle-label">Menu</span>
+    </button>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme">
+      <span class="theme-toggle-icon" aria-hidden="true">◐</span>
+    </button>
+  </div>
+
+  <div class="site-nav-links" id="site-nav-links">
     {% for item in site.data.navigation %}
       {% assign is_active = false %}
       {% if item.url == '/' and current == '/' %}
@@ -17,8 +30,4 @@
       <a href="{{ item.url | relative_url }}"{% if is_active %} aria-current="page"{% endif %}>{{ item.label }}</a>
     {% endfor %}
   </div>
-
-  <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme">
-    <span class="theme-toggle-icon" aria-hidden="true">◐</span>
-  </button>
 </nav>

@@ -1,65 +1,48 @@
+// A single hand-drawn swoosh, used as the active-page marker in the nav.
+$swoosh: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 8' preserveAspectRatio='none'%3E%3Cpath d='M2 5.5C14 1.5 26 1.5 34 4.2S50 7 58 2.5' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E");
+
 .page-header {
   margin-bottom: 0;
-  border-top: 3px solid $accent-color;
   border-bottom: 1px solid $border-color;
-  background: $background-color;
+  background: $surface-color;
 }
 
-nav {
-  display: flex;
+// Layout: logo on the left; links, then the theme toggle, on the right.
+.site-nav {
+  display: grid;
+  grid-template-areas: "title links actions";
+  grid-template-columns: auto 1fr auto;
   align-items: center;
-  flex-flow: row wrap;
-  min-height: 58px;
-  line-height: 34px;
+  column-gap: $space-16;
+  min-height: 68px;
 
   a {
-    margin: 0 0.25em;
-    padding: 10px 0.25em 8px;
-    border-bottom: 2px solid transparent;
-    color: $text-color;
-    font-size: 0.9375rem;
-    font-weight: 600;
-    opacity: 0.76;
-
-    &[aria-current="page"],
-    &:hover {
-      border-bottom-color: $accent-color;
-      opacity: 1;
-      text-decoration: none;
-    }
-  }
-
-  .site-title {
-    display: inline-flex;
-    align-items: center;
-    margin-right: $spacing-unit;
-    margin-left: 0;
-    padding: 0.35rem 0;
-    border-bottom-color: transparent;
-    opacity: 1;
-    line-height: 0;
-
-    &:hover,
-    &[aria-current="page"] {
-      border-bottom-color: transparent;
-      opacity: 0.9;
-    }
-  }
-
-  .site-logo {
-    display: block;
-    height: 2.15rem;
-    width: auto;
-    max-width: min(14rem, 52vw);
-    overflow: visible;
-  }
-
-  .site-logo--dark {
-    display: none;
+    text-decoration: none;
   }
 }
 
-[data-theme="dark"] nav {
+.site-title {
+  grid-area: title;
+  display: inline-flex;
+  align-items: center;
+  margin-left: 0;
+  padding: $space-8 0;
+  line-height: 0;
+}
+
+.site-logo {
+  display: block;
+  height: 2.1rem;
+  width: auto;
+  max-width: min(13rem, 52vw);
+  overflow: visible;
+}
+
+.site-logo--dark {
+  display: none;
+}
+
+[data-theme="dark"] {
   .site-logo--light {
     display: none;
   }
@@ -70,21 +53,143 @@ nav {
 }
 
 .site-nav-links {
-  display: contents;
+  grid-area: links;
+  display: flex;
+  justify-content: flex-end;
+
+  a {
+    position: relative;
+    padding: $space-8;
+    color: $muted-color;
+    white-space: nowrap;
+
+    &:hover {
+      color: $text-color;
+    }
+
+    &[aria-current="page"] {
+      color: $text-color;
+      font-weight: $font-weight-semibold;
+
+      &::after {
+        position: absolute;
+        right: $space-8;
+        bottom: 0;
+        left: $space-8;
+        height: 5px;
+        background: $accent-color;
+        content: "";
+        -webkit-mask: $swoosh center / 100% 100% no-repeat;
+        mask: $swoosh center / 100% 100% no-repeat;
+      }
+    }
+  }
 }
 
+.site-nav-actions {
+  grid-area: actions;
+  display: flex;
+  align-items: center;
+  gap: $space-8;
+}
+
+// The Menu button is a secondary button; it only shows once the links
+// collapse.
+.site-nav-toggle {
+  @extend .icon-button;
+  gap: $space-8;
+}
+
+.site-nav-actions .site-nav-toggle {
+  display: none;
+}
+
+// Three-line icon that turns into an X when open.
+.site-nav-toggle-bars {
+  position: relative;
+  width: 14px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: background 0.15s;
+
+  &::before,
+  &::after {
+    position: absolute;
+    left: 0;
+    width: 14px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    content: "";
+    transition: transform 0.15s;
+  }
+
+  &::before { transform: translateY(-5px); }
+  &::after { transform: translateY(5px); }
+}
+
+.site-nav-toggle[aria-expanded="true"] .site-nav-toggle-bars {
+  background: transparent;
+
+  &::before { transform: rotate(45deg); }
+  &::after { transform: rotate(-45deg); }
+}
+
+@include media-query($on-laptop) {
+  .site-nav {
+    grid-template-areas:
+      "title actions"
+      "links links";
+    grid-template-columns: 1fr auto;
+    min-height: 60px;
+  }
+
+  .site-nav-actions .site-nav-toggle {
+    display: inline-flex;
+  }
+
+  // Without JS the links stay visible as a wrapped list.
+  .site-nav-links {
+    flex-direction: column;
+    gap: 0;
+    padding: 0 0 $space-12;
+
+    a {
+      padding: $space-8 $space-4;
+      border-top: 1px solid $border-color;
+
+      &[aria-current="page"]::after {
+        right: auto;
+        bottom: $space-4;
+        left: $space-4;
+        width: 2.2rem;
+      }
+    }
+  }
+
+  .js-nav .site-nav-links {
+    display: none;
+  }
+
+  .js-nav .site-nav.is-open .site-nav-links {
+    display: flex;
+  }
+}
+
+// Icon-only button.
 .theme-toggle {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  margin-left: auto;
-  padding: 0.35rem 0.55rem;
+  width: $height-input;
+  height: $height-input;
+  padding: 0;
   border: 1px solid $border-color;
-  border-radius: 999px;
-  background: $sunken-color;
+  border-radius: $radius-pill;
+  background: $surface-color;
   color: $text-color;
   cursor: pointer;
-  font-size: 1rem;
 
   &:hover {
     border-color: $accent-color;
@@ -93,8 +198,7 @@ nav {
 }
 
 .theme-toggle-icon {
-  color: $accent-color;
-  font-size: 1rem;
+  font-size: 1.05rem;
   line-height: 1;
 }
 
@@ -270,70 +374,5 @@ nav {
     width: 100%;
     height: 100%;
     object-fit: contain;
-  }
-}
-
-@include media-query($on-palm) {
-  nav {
-    flex-wrap: wrap;
-    justify-content: flex-start;
-    min-height: 54px;
-
-    .site-title {
-      margin-right: 0.7rem;
-      white-space: nowrap;
-    }
-
-    a {
-      white-space: nowrap;
-    }
-  }
-
-  .site-nav-links {
-    display: flex;
-    flex: 0 0 100%;
-    order: 3;
-    overflow-x: auto;
-    scrollbar-width: thin;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .theme-toggle {
-    flex: 0 0 auto;
-    margin-left: auto;
-  }
-
-  .site-footer .footer-content {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.7rem;
-  }
-
-  .site-footer .footer-copy {
-    white-space: normal;
-  }
-
-  .site-footer .footer-marks,
-  .site-footer .footer-meta {
-    justify-self: unset;
-  }
-
-  .site-footer .footer-meta {
-    align-items: flex-start;
-    text-align: left;
-  }
-
-  .site-footer .footer-community {
-    align-items: flex-start;
-    text-align: left;
-  }
-
-  .site-footer .footer-social {
-    justify-content: flex-start;
-  }
-
-  .site-footer .join-blurb {
-    text-align: left;
   }
 }
