@@ -18,6 +18,7 @@ permalink: /
     </p>
     <h1 class="home-hero-title">We design and evaluate tools that help people collaborate with one another and with AI on data&#8209;driven analysis and decision&#8209;making, across domains.</h1>
   </div>
+  {% include hero-network.html people=site.data.people.core hub=lab.faculty_pi.name %}
   {% include strands.html class="home-hero-strands" %}
 </header>
 

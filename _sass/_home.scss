@@ -65,6 +65,142 @@
   }
 }
 
+// Hero network (see _includes/hero-network.html): faces joined by curved
+// threads. Without site.js the faces are a plain row; with it (.is-woven) the
+// script positions them and draws the threads.
+.hero-network {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-8;
+  justify-content: center;
+
+  &.is-woven {
+    display: block;
+    height: 192px;
+  }
+}
+
+.hero-network-threads {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+
+  .is-woven & {
+    display: block;
+  }
+}
+
+// The threads between the others are quiet; the ones from the hub carry the
+// colour.
+.hero-network-thread {
+  fill: none;
+  stroke: $border-color;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.hero-network-face {
+  position: relative;
+  display: block;
+  width: $space-48;
+  height: $space-48;
+
+  .is-woven & {
+    position: absolute;
+    top: 0;
+    left: 0;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+  }
+
+  // AI is a pale yellow circle holding two sparks, not a person. It only
+  // appears in the network.
+  &.hero-network-ai {
+    display: none;
+    box-sizing: border-box;
+    padding: $space-8;
+    border: 2px solid $brand-yellow;
+    border-radius: $radius-pill;
+    background: color-mix(in srgb, $brand-yellow $tint-tag, $background-color);
+
+    svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      fill: $brand-yellow;
+    }
+  }
+
+  .is-woven &.hero-network-ai {
+    display: block;
+  }
+
+  // Small anonymous dots stand for everyone else; site.js adds them.
+  &.hero-network-dot {
+    width: $space-12;
+    height: $space-12;
+    border: 1px solid $muted-color;
+    border-radius: $radius-pill;
+    background: $border-color;
+    box-sizing: border-box;
+  }
+
+  // The hub is a little larger.
+  .is-woven &.is-hub {
+    width: $space-48 + $space-16;
+    height: $space-48 + $space-16;
+  }
+
+  .is-woven &.is-dragged {
+    z-index: 2;
+    cursor: grabbing;
+  }
+
+  img {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    border: 2px solid $surface-color;
+    border-radius: $radius-pill;
+    background: $sunken-color;
+    object-fit: cover;
+  }
+
+  &:hover,
+  &:focus-visible {
+    z-index: 1;
+
+    img {
+      border-color: $accent-color;
+    }
+  }
+
+  &[data-name]:hover::after,
+  &[data-name]:focus-visible::after {
+    content: attr(data-name);
+    position: absolute;
+    bottom: calc(100% + #{$space-8});
+    left: 50%;
+    padding: $space-4 $space-8;
+    border: 1px solid $border-color;
+    border-radius: $radius-inner;
+    background: $surface-color;
+    box-shadow: $shadow-floating;
+    color: $text-color;
+    @include type-caption;
+    font-weight: $font-weight-semibold;
+    white-space: nowrap;
+    transform: translateX(-50%);
+  }
+}
+
 @include media-query($on-palm) {
   .home-section-heading {
     flex-wrap: wrap;
@@ -82,6 +218,16 @@
   .news-month {
     grid-template-columns: 1fr;
     row-gap: 0.2rem;
+  }
+
+  .hero-network-face:not(.hero-network-dot) {
+    width: $height-input;
+    height: $height-input;
+  }
+
+  .hero-network-face.is-hub:not(.hero-network-dot) {
+    width: $space-48;
+    height: $space-48;
   }
 }
 

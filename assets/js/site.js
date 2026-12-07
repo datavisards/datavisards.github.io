@@ -524,4 +524,214 @@
       });
     });
   });
+  // Hero network: the hub's face on the left, a spark for AI on the right and
+  // everyone else scattered in between, reshuffled on every visit. Everything
+  // drifts a little, can be dragged, and springs back when let go.
+  document.querySelectorAll("[data-hero-network]").forEach(function (stage) {
+    var svg = stage.querySelector("svg");
+    var hubFace = stage.querySelector(".is-hub");
+    var aiFace = stage.querySelector(".hero-network-ai");
+    var faces = Array.prototype.slice.call(stage.querySelectorAll("a.hero-network-face:not(.is-hub)"));
+    if (!svg || !hubFace || !aiFace || !faces.length) return;
+
+    var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var colours = ["blue", "green", "orange", "red"];
+    var nodes = [], links = [], dragged = null, visible = true;
+
+    stage.classList.add("is-woven");
+    var width = stage.clientWidth, height = stage.clientHeight;
+
+    function random(from, to) {
+      return from + Math.random() * (to - from);
+    }
+
+    // across and down are fractions of the stage, so a resize keeps the pattern.
+    function addNode(face, across, down) {
+      var node = { face: face, across: across, down: down, radius: face.offsetWidth / 2, speedX: 0, speedY: 0, phase: random(0, 6.28), pace: random(0.6, 1.2) };
+      nodes.push(node);
+      return node;
+    }
+
+    function distance(a, b) {
+      return Math.hypot((a.across - b.across) * width, (a.down - b.down) * height);
+    }
+
+    // Scattering: of a few random spots, a node takes the one with the most
+    // room between it and everything placed before it. Spots stay inside a
+    // lens that is tallest in the middle and closes towards the hub and AI.
+    function scatter(face, left, right) {
+      var node = addNode(face, 0, 0), widest = -Infinity;
+      var edge = node.radius / height;
+      for (var tries = 0; tries < 30; tries += 1) {
+        var spot = { across: random(left, right) };
+        var reach = Math.sqrt(Math.sin(Math.PI * spot.across)) * (0.5 - edge);
+        spot.down = 0.5 + random(-reach, reach);
+        var gap = Math.min.apply(null, nodes.map(function (other) {
+          return other === node ? Infinity : distance(spot, other) - other.radius;
+        }));
+        if (gap > widest) {
+          widest = gap;
+          node.across = spot.across;
+          node.down = spot.down;
+        }
+      }
+      return node;
+    }
+
+    function nearest(node, others) {
+      return others.reduce(function (best, other) {
+        return distance(node, other) < distance(node, best) ? other : best;
+      });
+    }
+
+    // Coloured threads pull harder and sit on top of the grey ones. Every
+    // thread gets its own bend.
+    function tie(from, to, colour) {
+      var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      path.setAttribute("class", colour ? "strand strand-" + colour : "hero-network-thread");
+      svg.insertBefore(path, colour ? null : svg.firstChild);
+      links.push({ from: from, to: to, path: path, flows: !!colour, pull: colour ? 0.02 : 0.005, bend: random(-0.15, 0.15) });
+    }
+
+    var hub = addNode(hubFace, 0, 0.5);
+    var ai = addNode(aiFace, 1, 0.5);
+    hub.across = hub.radius / width;
+    ai.across = 1 - ai.radius / width;
+
+    // A coloured thread runs from the hub through each member to AI, and each
+    // member is tied to the nearest one placed before it.
+    var members = [];
+    faces.forEach(function (face, index) {
+      var member = scatter(face, 0.16, 0.84);
+      var colour = colours[index % colours.length];
+      tie(hub, member, colour);
+      tie(member, ai, colour);
+      if (members.length) tie(member, nearest(member, members));
+      members.push(member);
+    });
+
+    // A handful of dots of different sizes stand for everyone else. Each
+    // hangs off the nearest member or dot; a few also reach the hub or AI.
+    var branches = members.slice();
+    for (var count = Math.round(random(12, 18)); count > 0; count -= 1) {
+      var dotFace = document.createElement("span");
+      dotFace.className = "hero-network-face hero-network-dot";
+      dotFace.setAttribute("aria-hidden", "true");
+      dotFace.style.width = dotFace.style.height = Math.round(random(8, 14)) + "px";
+      stage.appendChild(dotFace);
+
+      var dot = scatter(dotFace, 0.06, 0.94);
+      tie(nearest(dot, branches), dot);
+      if (Math.random() < 0.25) tie(hub, dot);
+      if (Math.random() < 0.25) tie(dot, ai);
+      branches.push(dot);
+    }
+
+    function layout() {
+      width = stage.clientWidth;
+      height = stage.clientHeight;
+      nodes.forEach(function (node) {
+        node.radius = node.face.offsetWidth / 2;
+        node.homeX = node.x = Math.min(Math.max(node.across * width, node.radius), width - node.radius);
+        node.homeY = node.y = Math.min(Math.max(node.down * height, node.radius), height - node.radius);
+      });
+      links.forEach(function (link) {
+        link.rest = Math.hypot(link.to.homeX - link.from.homeX, link.to.homeY - link.from.homeY);
+      });
+    }
+
+    function frame(time) {
+      window.requestAnimationFrame(frame);
+      if (!visible) return;
+
+      // Every node is pulled towards a point circling its home.
+      var drift = still ? 0 : 5;
+      nodes.forEach(function (node) {
+        var angle = time / 1000 * node.pace + node.phase;
+        node.speedX += (node.homeX + Math.sin(angle) * drift - node.x) * 0.03;
+        node.speedY += (node.homeY + Math.cos(angle) * drift - node.y) * 0.03;
+      });
+
+      // Threads are springs: stretched ones pull their two ends together.
+      links.forEach(function (link) {
+        var gapX = link.to.x - link.from.x, gapY = link.to.y - link.from.y;
+        var length = Math.hypot(gapX, gapY) || 1;
+        var tug = (length - link.rest) * link.pull / length;
+        link.from.speedX += gapX * tug;
+        link.from.speedY += gapY * tug;
+        link.to.speedX -= gapX * tug;
+        link.to.speedY -= gapY * tug;
+      });
+
+      nodes.forEach(function (node) {
+        if (node !== dragged) {
+          node.speedX *= 0.86;
+          node.speedY *= 0.86;
+          node.x += node.speedX;
+          node.y += node.speedY;
+        }
+        node.face.style.transform = "translate(" + (node.x - node.radius).toFixed(1) + "px," + (node.y - node.radius).toFixed(1) + "px)";
+      });
+
+      // Coloured threads flow in an S, leaving and arriving level; grey ones
+      // are a single arc.
+      links.forEach(function (link) {
+        var from = link.from, to = link.to, curve;
+        if (link.flows) {
+          var turn = (from.x + (to.x - from.x) * (0.5 + link.bend)).toFixed(1);
+          curve = "C" + turn + " " + from.y.toFixed(1) + " " + turn + " " + to.y.toFixed(1);
+        } else {
+          curve = "Q" + ((from.x + to.x) / 2 - (to.y - from.y) * link.bend).toFixed(1) +
+            " " + ((from.y + to.y) / 2 + (to.x - from.x) * link.bend).toFixed(1);
+        }
+        link.path.setAttribute("d", "M" + from.x.toFixed(1) + " " + from.y.toFixed(1) +
+          curve + " " + to.x.toFixed(1) + " " + to.y.toFixed(1));
+      });
+    }
+
+    // Dragging; a press that doesn't move is still a click on the link.
+    nodes.forEach(function (node) {
+      var face = node.face, moved = false, startX = 0, startY = 0;
+
+      face.addEventListener("pointerdown", function (event) {
+        if (event.button) return;
+        dragged = node;
+        moved = false;
+        startX = event.clientX;
+        startY = event.clientY;
+        face.setPointerCapture(event.pointerId);
+        face.classList.add("is-dragged");
+      });
+      face.addEventListener("pointermove", function (event) {
+        if (dragged !== node) return;
+        if (Math.hypot(event.clientX - startX, event.clientY - startY) > 4) moved = true;
+        var box = stage.getBoundingClientRect();
+        node.x = event.clientX - box.left;
+        node.y = event.clientY - box.top;
+        node.speedX = node.speedY = 0;
+      });
+
+      function release() {
+        if (dragged === node) dragged = null;
+        face.classList.remove("is-dragged");
+      }
+      face.addEventListener("pointerup", release);
+      face.addEventListener("pointercancel", release);
+
+      // Otherwise the browser starts dragging the link itself.
+      face.addEventListener("dragstart", function (event) { event.preventDefault(); });
+      face.addEventListener("click", function (event) {
+        if (moved) event.preventDefault();
+      });
+    });
+
+    layout();
+    window.addEventListener("resize", layout);
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        visible = entries[0].isIntersecting;
+      }).observe(stage);
+    }
+    window.requestAnimationFrame(frame);
+  });
 }());
