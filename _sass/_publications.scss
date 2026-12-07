@@ -344,6 +344,8 @@ section > h2 {
   background: $accent-color;
 }
 
+
+
 .facet-more {
   display: inline-block;
   margin: $space-4 0 0;
@@ -439,6 +441,7 @@ section > h2 {
   }
 }
 
+
 .project-header {
   margin: 0 0 $space-24;
 
@@ -520,6 +523,7 @@ section > h2 {
   }
 }
 
+
 .copy-button {
   cursor: pointer;
 }
@@ -541,7 +545,7 @@ section > h2 {
 }
 
 .photo-carousel {
-  margin-top: 0.25rem;
+  margin-top: $space-4;
 }
 
 .photo-carousel-main {
@@ -558,8 +562,8 @@ section > h2 {
   margin: 0;
   overflow: hidden;
   border: 1px solid $border-color;
-  border-radius: 12px;
-  background: #0c1113;
+  border-radius: $radius-inner;
+  background: $sunken-color;
 
   img {
     display: block;
@@ -567,19 +571,19 @@ section > h2 {
     max-height: min(62vh, 34rem);
     aspect-ratio: 16 / 10;
     object-fit: contain;
-    background: #0c1113;
+    background: $sunken-color;
   }
 
   figcaption {
     margin: 0;
-    padding: 0.55rem 0.8rem;
+    padding: $space-8 $space-12;
     background: $sunken-color;
     color: $text-color;
-    font-size: $min-font-size;
-    line-height: 1.35;
+    @include type-caption;
   }
 }
 
+// Icon-only button.
 .photo-carousel-nav {
   position: absolute;
   top: 40%;
@@ -587,13 +591,13 @@ section > h2 {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.25rem;
-  height: 2.25rem;
+  width: $height-input;
+  height: $height-input;
   padding: 0;
   border: 1px solid $border-color;
-  border-radius: 999px;
-  background: color-mix(in srgb, $sunken-color 92%, transparent);
-  color: $action-color;
+  border-radius: $radius-pill;
+  background: $surface-color;
+  color: $text-color;
   font-size: 1.5rem;
   line-height: 1;
   cursor: pointer;
@@ -605,16 +609,16 @@ section > h2 {
   }
 }
 
-.photo-carousel-prev { left: 0.55rem; }
-.photo-carousel-next { right: 0.55rem; }
+.photo-carousel-prev { left: $space-8; }
+.photo-carousel-next { right: $space-8; }
 
 .photo-carousel-thumbs {
   display: flex;
-  gap: 0.45rem;
+  gap: $space-8;
   width: 100%;
-  margin-top: 1.35rem;
+  margin-top: $space-24;
   overflow-x: auto;
-  padding-bottom: 0.25rem;
+  padding-bottom: $space-4;
   box-sizing: border-box;
 }
 
@@ -624,10 +628,9 @@ section > h2 {
   padding: 0;
   overflow: hidden;
   border: 2px solid transparent;
-  border-radius: 8px;
+  border-radius: $radius-inner;
   background: none;
   cursor: pointer;
-  opacity: 0.72;
 
   img {
     display: block;
@@ -639,7 +642,6 @@ section > h2 {
   &.is-active,
   &:hover {
     border-color: $accent-color;
-    opacity: 1;
   }
 }
 
@@ -692,10 +694,5 @@ section > h2 {
     width: 100%;
     gap: $space-4;
     justify-content: flex-start;
-  }
-
-  .photo-carousel-nav {
-    width: 2.75rem;
-    height: 2.75rem;
   }
 }
