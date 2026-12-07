@@ -198,11 +198,6 @@
 }
 
 @include media-query($on-palm) {
-  .news-month {
-    grid-template-columns: 1fr;
-    row-gap: 0.2rem;
-  }
-
   .hero-network-face:not(.hero-network-dot) {
     width: $height-input;
     height: $height-input;
@@ -299,43 +294,17 @@
   display: none;
 }
 
-.home-intro {
-  max-width: none;
-  margin: 0;
-  padding: 0 0 0.85rem;
-}
-
-.home-copy {
-  margin: 0;
-  color: $text-color;
-  font-size: 1rem;
-  line-height: 1.55;
-}
-
-.home-greeting {
-  margin-right: 0.2rem;
-  color: $action-color;
-  font-weight: 700;
-}
-
-.home-themes-lead {
-  margin: 0 0 0.65rem;
-  color: $text-color;
-  font-size: 1rem;
-  line-height: 1.55;
-}
-
 .home-latest-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1rem;
-  margin-top: 2.4rem;
+  gap: $space-16;
+  margin-top: $space-48;
 
   > section {
     min-width: 0;
-    padding: 1rem;
+    padding: $space-24;
     border: 1px solid $border-color;
-    border-radius: 10px;
+    border-radius: $radius-container;
     background: $surface-color;
   }
 }
@@ -346,7 +315,7 @@
 
 .home-publication {
   display: block;
-  padding: 0.7rem 0;
+  padding: $space-12 0;
   border-bottom: 1px solid $border-color;
   color: $text-color;
 
@@ -356,17 +325,12 @@
   }
 
   strong {
-    color: $text-color;
-    font-size: 0.975rem;
-    font-weight: 600;
-    line-height: 1.35;
     overflow-wrap: anywhere;
   }
 
   small {
-    margin-top: 0.18rem;
     color: $muted-color;
-    font-size: $min-font-size;
+    @include type-caption;
   }
 
   &:hover {
@@ -379,32 +343,29 @@
 }
 
 .home-empty {
-  margin: 0.5rem 0 0;
+  margin: $space-8 0 0;
   color: $muted-color;
-  font-size: 0.9375rem;
 }
 
 .news-month {
   display: grid;
   grid-template-columns: 72px minmax(0, 1fr);
-  column-gap: 0.55rem;
+  column-gap: $space-8;
   align-items: start;
-  padding: 0.7rem 0 0.35rem;
+  padding: $space-12 0 $space-4;
   border-top: 1px solid $border-color;
 
   &:first-child {
     border-top: none;
-    padding-top: 0.15rem;
+    padding-top: $space-4;
   }
 }
 
 .news-month-label {
+  padding-top: $space-4;
   color: $muted-color;
-  font-size: $min-font-size;
-  font-weight: 650;
-  text-transform: uppercase;
-  line-height: 1.45;
-  padding-top: 0.35rem;
+  @include type-caption;
+  font-weight: $font-weight-semibold;
 }
 
 .news-month-items {
@@ -412,12 +373,12 @@
 }
 
 .news-item {
-  padding: 0.4rem 0;
-  border-top: 1px solid color-mix(in srgb, $border-color 70%, transparent);
+  padding: $space-8 0;
+  border-top: 1px solid $border-color;
 
   &:first-child {
     border-top: none;
-    padding-top: 0.2rem;
+    padding-top: $space-4;
   }
 
   .news-body {
@@ -426,20 +387,17 @@
 
   .news-copy {
     margin: 0;
-    color: $text-color;
-    font-size: 0.9375rem;
-    line-height: 1.45;
   }
 
   .news-inline-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.3rem 0.65rem;
-    margin-top: 0.35rem;
+    gap: $space-4 $space-12;
+    margin-top: $space-4;
 
     a {
-      font-size: $min-font-size;
-      font-weight: 600;
+      @include type-caption;
+      font-weight: $font-weight-semibold;
       overflow-wrap: anywhere;
     }
   }
@@ -468,5 +426,10 @@
 
   .theme-card p {
     min-height: 0;
+  }
+
+  .news-month {
+    grid-template-columns: 1fr;
+    row-gap: $space-4;
   }
 }
