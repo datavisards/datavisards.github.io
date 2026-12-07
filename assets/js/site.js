@@ -92,7 +92,6 @@
       var nextTheme = isDark ? "light" : "dark";
       button.setAttribute("aria-label", "Switch to " + nextTheme + " theme");
       button.setAttribute("aria-pressed", isDark);
-      button.querySelector(".theme-toggle-icon").textContent = isDark ? "☀" : "☾";
     }
 
     button.addEventListener("click", function () {
