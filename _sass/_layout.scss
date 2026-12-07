@@ -50,29 +50,9 @@
 .strand-green { stroke: $brand-green; }
 .strand-orange { stroke: $brand-orange; }
 
-.content-panel {
-  padding: 1.15rem 1.25rem 1.4rem;
-  border: 1px solid $border-color;
-  border-radius: 12px;
-  background: $surface-color;
-
-  > .lead {
-    margin-bottom: 0.85rem;
-  }
-
-  > .filter-panel {
-    margin-top: 0;
-  }
-}
-
 @include media-query($on-palm) {
   .container {
     padding-right: ($spacing-unit / 2);
     padding-left: ($spacing-unit / 2);
-  }
-
-  .content-panel {
-    padding: 0.95rem 0.85rem 1.1rem;
-    border-radius: 10px;
   }
 }
