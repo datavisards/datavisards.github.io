@@ -21,21 +21,36 @@ $swoosh: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewB
   }
 }
 
+// The hat and the letters are separate images, each centred on the row. Their
+// sizes and the gap between them keep the wordmark's proportions (54 units
+// tall), and shrink together on narrow screens.
 .site-title {
+  --logo-height: min(2.1rem, 8.5vw);
+
   grid-area: title;
   display: inline-flex;
   align-items: center;
+  gap: calc(var(--logo-height) * 14.2 / 54);
   margin-left: 0;
   padding: $space-8 0;
   line-height: 0;
 }
 
+.site-logo-mark,
 .site-logo {
   display: block;
-  height: 2.1rem;
   width: auto;
-  max-width: min(13rem, 52vw);
-  overflow: visible;
+}
+
+// Each image shows one region of the file, so it needs that region's shape.
+.site-logo-mark {
+  height: var(--logo-height);
+  aspect-ratio: 77.4 / 54;
+}
+
+.site-logo {
+  height: calc(var(--logo-height) * 48 / 54);
+  aspect-ratio: 238.4 / 48;
 }
 
 .site-logo--dark {
