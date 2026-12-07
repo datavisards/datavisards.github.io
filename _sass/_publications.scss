@@ -259,15 +259,14 @@
   position: sticky;
   top: 0;
   z-index: 2;
-  margin: 2.2rem 0 0;
-  padding: 0.55rem 0;
-  background: color-mix(in srgb, $surface-color 94%, transparent);
-  backdrop-filter: blur(8px);
+  margin: $space-32 0 0;
+  padding: $space-8 0;
+  background: $background-color;
 }
 
 .filter-panel {
-  margin: 1.4rem 0 1.35rem;
-  padding: 0 0 1rem;
+  margin: $space-24 0 $space-24;
+  padding: 0 0 $space-16;
   border: 0;
   border-bottom: 1px solid $border-color;
   background: transparent;
@@ -275,7 +274,7 @@
 
 .filter-toolbar {
   display: flex;
-  gap: 1rem;
+  gap: $space-16;
   align-items: center;
   justify-content: flex-start;
 }
@@ -283,15 +282,15 @@
 .filter-facets {
   display: grid;
   grid-template-columns: 0.55fr 0.95fr 1.05fr 1.1fr 0.95fr 0.8fr;
-  gap: 1.1rem;
-  margin-bottom: 0.9rem;
+  gap: $space-16;
+  margin-bottom: $space-16;
 
-  section > h2 {
-    margin: 0 0 0.35rem;
-    padding: 0;
-    color: $text-color;
-    font-size: 0.9rem;
-  }
+section > h2 {
+  margin: 0 0 $space-4;
+  padding: 0;
+  @include type-body;
+  font-weight: $font-weight-semibold;
+}
 }
 
 .filter-panel-compact .filter-facets {
@@ -304,8 +303,8 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   width: 100%;
-  margin: 0 0 0.16rem;
-  padding: 0.08rem 0 0.2rem;
+  margin: 0 0 $space-4;
+  padding: 0 0 $space-4;
   overflow: hidden;
   border: 0;
   background: none;
@@ -319,52 +318,41 @@
   }
 
   &.is-active .facet-label {
-    font-weight: 700;
+    font-weight: $font-weight-semibold;
   }
 }
 
 .facet-label {
   overflow: hidden;
-  font-size: $min-font-size;
-  line-height: 1.25;
+  @include type-caption;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .facet-count {
-  padding-left: 0.2rem;
-  color: $muted-color;
-  font-size: $min-font-size;
+  padding-left: $space-4;
+  @include type-caption;
 }
 
+// A 2px accent bar under each option shows its count.
 .facet-bar {
   position: absolute;
   bottom: 0;
   left: 0;
   height: 2px;
   max-width: 100%;
-  background: color-mix(in srgb, $action-color 55%, $border-color);
-  transition: height 0.15s ease, background 0.15s ease;
-}
-
-.facet-option:hover .facet-bar {
-  background: color-mix(in srgb, $action-color 75%, $border-color);
-}
-
-.facet-option.is-active .facet-bar {
-  height: 3px;
-  background: $action-color;
+  background: $accent-color;
 }
 
 .facet-more {
   display: inline-block;
-  margin: 0.15rem 0 0;
+  margin: $space-4 0 0;
   padding: 0;
   border: 0;
   background: none;
   color: $action-color;
-  font-size: $min-font-size;
-  font-weight: 600;
+  @include type-caption;
+  font-weight: $font-weight-semibold;
   cursor: pointer;
 
   &:hover {
@@ -379,32 +367,28 @@
 
 .search-field input {
   width: 100%;
-  min-height: 36px;
-  padding: 0.4rem 0.55rem;
+  min-height: $height-input;
+  box-sizing: border-box;
+  padding: 0 $space-16;
   border: 1px solid $border-color;
-  border-radius: 3px;
+  border-radius: $radius-pill;
   background: $surface-color;
   color: $text-color;
-  font-size: 0.88rem;
 
   &::placeholder {
     color: $muted-color;
-    opacity: 0.85;
-  }
-
-  &:focus {
-    border-color: $accent-color;
+    opacity: 1;
   }
 }
 
 .filter-status {
   display: flex;
   flex: 0 0 auto;
-  gap: 0.75rem;
+  gap: $space-12;
   align-items: center;
   justify-content: flex-end;
   color: $muted-color;
-  font-size: $min-font-size;
+  @include type-caption;
   white-space: nowrap;
 
   button {
@@ -417,9 +401,9 @@
 }
 
 .filter-empty {
-  padding: 2rem;
+  padding: $space-32;
   border: 1px dashed $border-color;
-  border-radius: 10px;
+  border-radius: $radius-container;
   text-align: center;
   color: $muted-color;
 }
@@ -701,12 +685,12 @@
   .filter-facets,
   .filter-panel-compact .filter-facets {
     grid-template-columns: 1fr;
-    gap: 0.7rem;
+    gap: $space-12;
   }
 
   .filter-toolbar {
     flex-wrap: wrap;
-    gap: 0.5rem;
+    gap: $space-8;
   }
 
   .search-field {
@@ -716,7 +700,7 @@
 
   .filter-status {
     width: 100%;
-    gap: 0.35rem;
+    gap: $space-4;
     justify-content: flex-start;
   }
 
