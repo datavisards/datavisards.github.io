@@ -426,42 +426,36 @@ section > h2 {
 }
 
 .citation-block {
-  margin-top: 1.15rem;
+  margin-top: $space-16;
 
   &:first-of-type {
-    margin-top: 0.85rem;
+    margin-top: $space-12;
   }
 
   h3 {
     padding: 0;
-    font-size: 1rem;
-    font-weight: 650;
+    @include type-body;
+    font-weight: $font-weight-semibold;
   }
 }
 
-.project-back {
-  font-size: 0.9375rem;
-}
-
 .project-header {
-  margin: 0 0 1.5rem;
+  margin: 0 0 $space-24;
 
   h1 {
-    margin: 0.35rem 0 0.55rem;
+    margin: $space-8 0;
     max-width: none;
-    font-size: clamp(1.8rem, 4vw, 2.7rem);
-    line-height: 1.2;
   }
 }
 
 .project-authors {
-  margin-bottom: 0.2rem;
-  font-size: 1.02rem;
+  margin-bottom: $space-4;
+  color: $muted-color;
 }
 
 .project-venue {
   color: $muted-color;
-  font-weight: 600;
+  @include type-overline;
 }
 
 .project-header .pub-tags {
@@ -469,15 +463,15 @@ section > h2 {
 }
 
 .project-actions {
-  margin-top: 0.9rem;
+  margin-top: $space-16;
 }
 
 .project-media {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1rem;
+  gap: $space-16;
   align-items: stretch;
-  margin: 0 0 0.5rem;
+  margin: 0 0 $space-8;
 }
 
 .project-media-solo {
@@ -496,7 +490,7 @@ section > h2 {
     max-height: 18rem;
     object-fit: contain;
     border: 1px solid $border-color;
-    border-radius: 12px;
+    border-radius: $radius-inner;
     background: $surface-color;
   }
 }
@@ -519,7 +513,7 @@ section > h2 {
 
 .project-section {
   max-width: none;
-  margin-top: 2.4rem;
+  margin-top: $space-32;
 
   h2 {
     margin-top: 0;
@@ -530,16 +524,12 @@ section > h2 {
   cursor: pointer;
 }
 
-.project-abstract {
-  font-size: 1.03rem;
-}
-
 .video-embed {
   position: relative;
   overflow: hidden;
   padding-top: 56.25%;
-  border-radius: 12px;
-  background: #0c1113;
+  border-radius: $radius-inner;
+  background: $sunken-color;
 
   iframe {
     position: absolute;
