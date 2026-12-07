@@ -1,28 +1,138 @@
-$base-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-// 16px ≈ 12pt — body text floor; UI chrome may go down to ~10pt (0.8125rem)
-$base-font-size: 100%;
-$base-line-height: 1.58;
-$min-font-size: 0.8125rem; // ~13px / 10pt at 16px root
+// The design system. Every colour, size and space the site uses is named
+// here; the other partials only combine these values.
 
-$spacing-unit: 32px;
+// Brand colours (Flat UI). The logo uses 1-4 and 6; 5, 7-9 are supporting
+// colours for charts and research areas only. Numbers give category order.
+$brand-blue: #2980b9;    // 1 Belize Hole: hat outline, design
+$brand-orange: #e67e22;  // 2 Carrot: the brim, compute
+$brand-green: #27ae60;   // 3 Nephritis: inner curve, people
+$brand-red: #c0392b;     // 4 Pomegranate: middle curve, data
+$brand-purple: #8e44ad;  // 5 Wisteria
+$brand-yellow: #f1c40f;  // 6 Sun Flower: cursor and sparks, interaction
+$brand-coffee: #74433b;  // 7 Coffee
+$brand-asphalt: #34495e; // 8 Wet Asphalt
+$brand-silver: #bdc3c7;  // 9 Silver: "other"
+$brand-ink: #111111;     // logo letters on light (white on dark)
+// Sun Flower and Silver are too light for text or lines on white.
+$logo-paper: #ffffff;    // third-party logos sit on white in both modes
+
+// Interface colours: eight roles, set per mode in _base.scss.
+$background-color: var(--color-background); // the page
+$surface-color: var(--color-surface);       // cards, panels, header, inputs
+$sunken-color: var(--color-sunken);         // image placeholders
+$border-color: var(--color-border);         // hairlines, card edges
+$text-color: var(--color-text);             // headings and body text
+$muted-color: var(--color-muted);           // secondary text, meta
+$action-color: var(--color-action);         // links and the primary button
+$accent-color: var(--color-accent);         // focus ring, nav swoosh, count bars
+$on-action-color: var(--color-on-action);   // text on the primary button
+$shadow-floating: var(--shadow-floating);   // open menus only
+
+// Research-area tints: how much of the area colour is mixed into a surface.
+$tint-card: 6%;
+$tint-tag: 12%;
+$tint-ring: 35%;
+
+// Type. Quicksand (the logo's typeface) for headings, Inter for anything
+// you read. Both are self-hosted (see _fonts.scss).
+$system-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+$base-font-family: "Inter", $system-font-family;
+$heading-font-family: "Quicksand", $system-font-family;
+$code-font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+$font-weight-regular: 400;
+$font-weight-semibold: 600;
+
+// Six sizes, each with one line height. Include these instead of setting
+// font-size by hand.
+@mixin type-title { // page titles
+  font-family: $heading-font-family;
+  font-size: clamp(2rem, 4vw, 2.5rem); // 40px
+  font-weight: $font-weight-semibold;
+  line-height: 1.2; // 48px
+}
+
+@mixin type-headline { // section and panel headings
+  font-family: $heading-font-family;
+  font-size: 1.75rem; // 28px
+  font-weight: $font-weight-semibold;
+  line-height: (36 / 28);
+}
+
+@mixin type-item-title { // publication titles in a list
+  font-family: $heading-font-family;
+  font-size: 1.5rem; // 24px
+  font-weight: $font-weight-semibold;
+  line-height: (32 / 24);
+}
+
+@mixin type-subhead { // card titles; the smallest Quicksand
+  font-family: $heading-font-family;
+  font-size: 1.25rem; // 20px
+  font-weight: $font-weight-semibold;
+  line-height: 1.4; // 28px
+}
+
+@mixin type-body { // all running text
+  font-family: $base-font-family;
+  font-size: 1rem; // 16px
+  line-height: 1.5; // 24px
+}
+
+@mixin type-caption { // meta, captions, tags, buttons; the smallest size
+  font-family: $base-font-family;
+  font-size: 0.8125rem; // 13px
+  line-height: (20 / 13);
+}
+
+@mixin type-overline { // the small uppercase line above a title
+  @include type-caption;
+  font-weight: $font-weight-semibold;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+// Corner radii.
+$radius-container: 16px; // every card and panel
+$radius-inner: 8px;      // images and tags: anything you cannot click
+$radius-pill: 999px;     // everything you click or type into
+
+// Spacing scale.
+$space-4: 4px;
+$space-8: 8px;
+$space-12: 12px;
+$space-16: 16px;
+$space-24: 24px;
+$space-32: 32px;
+$space-48: 48px;
+
+// Control sizes.
+$height-tag: 24px;
+$height-button: 32px;
+$height-input: 40px; // search field, icon-only buttons
+$button-padding: 14px;
+$button-gap: 6px;
+$icon-size: 14px;
+$thumb-width: 240px; // publication thumbnails, always 16:9
+
+// Page layout. Below $on-laptop the nav collapses and grids go from three
+// columns to two; below $on-palm everything is one column.
 $content-width: 1080px;
-
-$text-color: var(--color-text);
-$background-color: var(--color-background);
-$brand-color: var(--color-primary);
-$link-color: var(--color-link);
-
-$grey-color: var(--color-muted);
-$grey-color-lightest: var(--color-surface);
-$border-color: var(--color-border);
-$surface-color: var(--color-surface);
-$accent-color: var(--color-accent);
-
+$on-laptop: 960px;
 $on-palm: 600px;
-$on-laptop: 800px;
 
 @mixin media-query($device) {
   @media screen and (max-width: $device) {
     @content;
   }
 }
+
+// Legacy names from before the design system. Removed once no partial
+// uses them.
+$base-font-size: 100%;
+$base-line-height: 1.58;
+$min-font-size: 0.8125rem;
+$spacing-unit: 32px;
+$brand-color: var(--color-primary);
+$link-color: var(--color-link);
+$grey-color: var(--color-muted);
+$grey-color-lightest: var(--color-surface);
