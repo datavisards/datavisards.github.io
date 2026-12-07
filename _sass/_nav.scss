@@ -81,14 +81,14 @@ nav {
   padding: 0.35rem 0.55rem;
   border: 1px solid $border-color;
   border-radius: 999px;
-  background: $surface-color;
+  background: $sunken-color;
   color: $text-color;
   cursor: pointer;
   font-size: 1rem;
 
   &:hover {
     border-color: $accent-color;
-    color: $link-color;
+    color: $action-color;
   }
 }
 
@@ -102,7 +102,7 @@ nav {
   margin-top: $spacing-unit;
   padding: 1.25rem 0;
   border-top: 1px solid $border-color;
-  background: $surface-color;
+  background: $sunken-color;
   color: $text-color;
 
   .footer-content {
@@ -117,7 +117,7 @@ nav {
   }
 
   .footer-copy {
-    color: $grey-color;
+    color: $muted-color;
     font-size: $min-font-size;
     white-space: nowrap;
   }
@@ -144,7 +144,7 @@ nav {
   }
 
   .footer-edit {
-    color: $grey-color;
+    color: $muted-color;
     font-size: $min-font-size;
 
     a {
@@ -174,7 +174,7 @@ nav {
     gap: 0.3rem;
     justify-items: start;
     margin: 0.3rem 0;
-    color: $grey-color;
+    color: $muted-color;
     font-size: $min-font-size;
     text-align: left;
   }
@@ -190,7 +190,7 @@ nav {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    color: var(--color-heading);
+    color: $text-color;
     line-height: 0;
 
     svg {

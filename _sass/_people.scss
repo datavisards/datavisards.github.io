@@ -11,7 +11,7 @@
   padding: 0.7rem;
   border: 1px solid $border-color;
   border-radius: 10px;
-  background: var(--color-elevated);
+  background: $surface-color;
   color: $text-color;
   text-align: center;
   transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
@@ -74,7 +74,7 @@
 
 .people-period {
   margin: 0;
-  color: $grey-color;
+  color: $muted-color;
   font-size: 0.75rem;
   font-variant-numeric: tabular-nums;
   line-height: 1.35;
@@ -82,7 +82,7 @@
 
 .people-co-supervisor {
   margin: 0.3rem 0 0;
-  color: $grey-color;
+  color: $muted-color;
   font-size: 0.75rem;
   line-height: 1.25;
 
@@ -140,11 +140,11 @@
   break-inside: avoid;
   border: 1px solid $border-color;
   border-radius: 9px;
-  background: var(--color-elevated);
+  background: $surface-color;
 
   > header {
     margin-bottom: 0.4rem;
-    color: $brand-color;
+    color: $action-color;
     font-size: 0.875rem;
     line-height: 1.3;
   }
@@ -160,7 +160,7 @@
   margin: 0 0 0.45rem;
   padding: 0.45rem 0.5rem;
   border-radius: 7px;
-  background: color-mix(in srgb, var(--color-elevated) 70%, transparent);
+  background: color-mix(in srgb, $surface-color 70%, transparent);
   box-shadow: inset 0 0 0 1px $border-color;
 
   &:last-child {
@@ -179,7 +179,7 @@
 
 .collaborator-project-label {
   margin: 0;
-  color: $brand-color;
+  color: $action-color;
   font-size: $min-font-size;
   font-weight: 650;
 }
@@ -187,7 +187,7 @@
 .collaborator-period {
   flex: 0 0 auto;
   margin-left: auto;
-  color: $grey-color;
+  color: $muted-color;
   font-size: $min-font-size;
   white-space: nowrap;
 }
@@ -216,7 +216,7 @@
 
 .collaborator-affiliation {
   grid-column: 1;
-  color: $grey-color;
+  color: $muted-color;
   font-size: 0.75rem;
 }
 

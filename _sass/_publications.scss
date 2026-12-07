@@ -15,7 +15,7 @@
   overflow-wrap: anywhere;
 
   a {
-    color: var(--color-heading);
+    color: $text-color;
   }
 }
 
@@ -25,7 +25,7 @@
   overflow: hidden;
   border: 1px solid $border-color;
   border-radius: 10px;
-  background: var(--color-elevated);
+  background: $surface-color;
   aspect-ratio: 16 / 10;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 
@@ -47,7 +47,7 @@
 }
 
 .pub-meta {
-  color: $grey-color;
+  color: $muted-color;
   font-size: 0.88rem;
   line-height: 1.5;
   margin-bottom: 0.35rem;
@@ -64,7 +64,7 @@
 
 .contribution-note {
   margin: -0.15rem 0 0.4rem;
-  color: $grey-color;
+  color: $muted-color;
   font-size: $min-font-size;
 }
 
@@ -95,9 +95,9 @@
   display: inline-block;
   padding: 0.12rem 0.42rem;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--color-muted) 14%, var(--color-elevated));
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-muted) 32%, transparent);
-  color: var(--color-muted);
+  background: color-mix(in srgb, $muted-color 14%, $surface-color);
+  box-shadow: 0 0 0 1px color-mix(in srgb, $muted-color 32%, transparent);
+  color: $muted-color;
   font-size: $min-font-size;
   font-weight: 650;
   line-height: 1.3;
@@ -118,7 +118,7 @@
   padding: 0.28rem 0.52rem;
   border: 1px solid $border-color;
   border-radius: 7px;
-  background: var(--color-elevated);
+  background: $surface-color;
   color: $text-color;
   font-size: $min-font-size;
   font-weight: 600;
@@ -140,8 +140,8 @@
   }
 
   &:hover {
-    border-color: $link-color;
-    color: $link-color;
+    border-color: $action-color;
+    color: $action-color;
     text-decoration: none;
   }
 }
@@ -171,8 +171,8 @@
   }
 
   &[open] > summary {
-    border-color: $link-color;
-    color: $link-color;
+    border-color: $action-color;
+    color: $action-color;
   }
 }
 
@@ -186,7 +186,7 @@
   padding: 0.25rem;
   border: 1px solid $border-color;
   border-radius: 7px;
-  background: var(--color-elevated);
+  background: $surface-color;
   box-shadow: 0 8px 20px color-mix(in srgb, black 14%, transparent);
 
   a,
@@ -219,20 +219,20 @@
     }
 
     &:hover {
-      background: color-mix(in srgb, $link-color 12%, var(--color-elevated));
-      color: $link-color;
+      background: color-mix(in srgb, $action-color 12%, $surface-color);
+      color: $action-color;
       text-decoration: none;
     }
   }
 }
 
 .icon-button-primary {
-  border-color: $brand-color;
-  background: $brand-color;
-  color: var(--color-on-primary);
+  border-color: $action-color;
+  background: $action-color;
+  color: $on-action-color;
 
   &:hover {
-    color: var(--color-on-primary);
+    color: $on-action-color;
     opacity: 0.88;
   }
 }
@@ -243,7 +243,7 @@
   z-index: 2;
   margin: 2.2rem 0 0;
   padding: 0.55rem 0;
-  background: color-mix(in srgb, var(--color-elevated) 94%, transparent);
+  background: color-mix(in srgb, $surface-color 94%, transparent);
   backdrop-filter: blur(8px);
 }
 
@@ -271,7 +271,7 @@
   section > h2 {
     margin: 0 0 0.35rem;
     padding: 0;
-    color: var(--color-heading);
+    color: $text-color;
     font-size: 0.9rem;
   }
 }
@@ -291,13 +291,13 @@
   overflow: hidden;
   border: 0;
   background: none;
-  color: $grey-color;
+  color: $muted-color;
   cursor: pointer;
   text-align: left;
 
   &:hover,
   &.is-active {
-    color: var(--color-heading);
+    color: $text-color;
   }
 
   &.is-active .facet-label {
@@ -315,7 +315,7 @@
 
 .facet-count {
   padding-left: 0.2rem;
-  color: $grey-color;
+  color: $muted-color;
   font-size: $min-font-size;
 }
 
@@ -325,17 +325,17 @@
   left: 0;
   height: 2px;
   max-width: 100%;
-  background: color-mix(in srgb, $link-color 55%, $border-color);
+  background: color-mix(in srgb, $action-color 55%, $border-color);
   transition: height 0.15s ease, background 0.15s ease;
 }
 
 .facet-option:hover .facet-bar {
-  background: color-mix(in srgb, $link-color 75%, $border-color);
+  background: color-mix(in srgb, $action-color 75%, $border-color);
 }
 
 .facet-option.is-active .facet-bar {
   height: 3px;
-  background: $link-color;
+  background: $action-color;
 }
 
 .facet-more {
@@ -344,7 +344,7 @@
   padding: 0;
   border: 0;
   background: none;
-  color: $link-color;
+  color: $action-color;
   font-size: $min-font-size;
   font-weight: 600;
   cursor: pointer;
@@ -365,12 +365,12 @@
   padding: 0.4rem 0.55rem;
   border: 1px solid $border-color;
   border-radius: 3px;
-  background: var(--color-elevated);
+  background: $surface-color;
   color: $text-color;
   font-size: 0.88rem;
 
   &::placeholder {
-    color: $grey-color;
+    color: $muted-color;
     opacity: 0.85;
   }
 
@@ -385,7 +385,7 @@
   gap: 0.75rem;
   align-items: center;
   justify-content: flex-end;
-  color: $grey-color;
+  color: $muted-color;
   font-size: $min-font-size;
   white-space: nowrap;
 
@@ -393,7 +393,7 @@
     padding: 0;
     border: 0;
     background: none;
-    color: $link-color;
+    color: $action-color;
     cursor: pointer;
   }
 }
@@ -403,14 +403,14 @@
   border: 1px dashed $border-color;
   border-radius: 10px;
   text-align: center;
-  color: $grey-color;
+  color: $muted-color;
 }
 
 .pub-citation {
   margin: 0;
   padding: 1rem;
-  background: $grey-color-lightest;
-  border-left: 3px solid $brand-color;
+  background: $sunken-color;
+  border-left: 3px solid $action-color;
   overflow-x: auto;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
   font-size: $min-font-size;
@@ -459,7 +459,7 @@
 }
 
 .project-venue {
-  color: $grey-color;
+  color: $muted-color;
   font-weight: 600;
 }
 
@@ -492,7 +492,7 @@
     object-fit: contain;
     border: 1px solid $border-color;
     border-radius: 12px;
-    background: var(--color-elevated);
+    background: $surface-color;
   }
 }
 
@@ -578,7 +578,7 @@
   figcaption {
     margin: 0;
     padding: 0.55rem 0.8rem;
-    background: $surface-color;
+    background: $sunken-color;
     color: $text-color;
     font-size: $min-font-size;
     line-height: 1.35;
@@ -597,8 +597,8 @@
   padding: 0;
   border: 1px solid $border-color;
   border-radius: 999px;
-  background: color-mix(in srgb, $surface-color 92%, transparent);
-  color: $brand-color;
+  background: color-mix(in srgb, $sunken-color 92%, transparent);
+  color: $action-color;
   font-size: 1.5rem;
   line-height: 1;
   cursor: pointer;
@@ -606,7 +606,7 @@
 
   &:hover {
     border-color: $accent-color;
-    color: $link-color;
+    color: $action-color;
   }
 }
 

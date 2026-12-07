@@ -34,7 +34,7 @@
   padding: 1.15rem 1.25rem 1.4rem;
   border: 1px solid $border-color;
   border-radius: 12px;
-  background: var(--color-elevated);
+  background: $surface-color;
 
   > .lead {
     margin-bottom: 0.85rem;

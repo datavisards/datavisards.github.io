@@ -1,38 +1,43 @@
 :root {
   color-scheme: light;
-  --color-background: #f5f6f7;
-  --color-surface: #eceef0;
-  --color-elevated: #ffffff;
-  --color-text: #2a2f33;
-  --color-heading: #15191c;
-  --color-muted: #6b737a;
-  --color-border: #d5dbe0;
-  --color-primary: #1f4550;
-  --color-on-primary: #ffffff;
-  --color-secondary: #3a6a60;
-  --color-accent: #c04a36;
-  --color-accent-soft: #f1ddd8;
-  --color-link: #1f5f78;
-  --color-recognition: #8a6518;
-  --shadow-card: 0 8px 22px rgba(28, 36, 42, 0.08);
+
+  --color-background: #ffffff;
+  --color-surface: #f7f8fa;
+  --color-sunken: #eef1f4;
+  --color-border: #dde2e7;
+  --color-text: #{$brand-ink};
+  --color-muted: #5f6770;
+  --color-action: #1a6496; // Belize Hole, darkened to pass AA as text
+  --color-accent: #{$brand-blue};
+  --color-on-action: #ffffff;
+  --shadow-floating: 0 10px 28px -12px rgba(17, 30, 45, 0.22);
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --color-background: #0a0c0e;
-  --color-surface: #13171a;
-  --color-elevated: #1c2227;
-  --color-text: #dce3e8;
-  --color-heading: #f3f7f9;
-  --color-muted: #97a2aa;
-  --color-border: #2e363d;
-  --color-primary: #95c0c8;
-  --color-on-primary: #0a0c0e;
-  --color-secondary: #8fb8ad;
-  --color-accent: #e07a64;
-  --color-accent-soft: #3d2824;
-  --color-link: #8fc0d4;
+
+  --color-background: #121417;
+  --color-surface: #1e2226;
+  --color-sunken: #181b1f;
+  --color-border: #2f363d;
+  --color-text: #ffffff;
+  --color-muted: #9aa3ad;
+  --color-action: #6db3e3; // Belize Hole, lightened
+  --color-accent: #6db3e3;
+  --color-on-action: #{$brand-ink};
+  --shadow-floating: 0 12px 30px -12px rgba(0, 0, 0, 0.6);
+}
+
+// Legacy values, removed once no partial uses them.
+:root {
+  --color-recognition: #8a6518;
+  --color-secondary: #3a6a60;
+  --shadow-card: 0 8px 22px rgba(28, 36, 42, 0.08);
+}
+
+[data-theme="dark"] {
   --color-recognition: #e0b45f;
+  --color-secondary: #8fb8ad;
   --shadow-card: 0 10px 25px rgba(0, 0, 0, 0.3);
 }
 
@@ -66,7 +71,7 @@ h1, h2, h3, h4, p, ul, ol, figure {
 }
 
 h1, h2, h3, h4 {
-  color: var(--color-heading);
+  color: $text-color;
   line-height: 1.25;
 }
 
@@ -85,7 +90,7 @@ img {
 }
 
 a {
-  color: $link-color;
+  color: $action-color;
   text-decoration: none;
 
   &:hover {
