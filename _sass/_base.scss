@@ -141,13 +141,6 @@ button {
   }
 }
 
-// Legacy values, removed once no partial uses them.
-:root {
-  --color-recognition: #8a6518;
-  --color-secondary: #3a6a60;
-  --shadow-card: 0 8px 22px rgba(28, 36, 42, 0.08);
-}
-
 @include media-query($on-palm) {
   ul,
   ol {

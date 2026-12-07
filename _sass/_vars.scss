@@ -125,10 +125,3 @@ $on-palm: 600px;
     @content;
   }
 }
-
-// Legacy names from before the design system. Removed once no partial
-// uses them.
-$base-font-size: 100%;
-$base-line-height: 1.58;
-$min-font-size: 0.8125rem;
-$spacing-unit: 32px;
