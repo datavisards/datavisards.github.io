@@ -9,19 +9,22 @@ permalink: /
 {% assign recent_years = site.publications | group_by: 'year' | sort: 'name' | reverse %}
 {% assign recent_news = site.data.news | sort: 'date' | reverse %}
 
-<h1 class="visually-hidden">DataVisards</h1>
+<header class="home-hero">
+  <div class="home-hero-text">
+    <p class="home-hero-greeting">
+      <strong>Hi there! <span aria-hidden="true">👋</span></strong>
+      We are a young research lab at&nbsp;<a href="{{ lab.links.institution }}">HKUST</a>,
+      <span class="home-hero-greeting-line">directed by <a href="{{ lab.faculty_pi.url }}">Dr.&nbsp;Arpit&nbsp;Narechania</a>.</span>
+    </p>
+    <h1 class="home-hero-title">We design and evaluate tools that help people collaborate with one another and with AI on data&#8209;driven analysis and decision&#8209;making, across domains.</h1>
+  </div>
+  {% include strands.html class="home-hero-strands" %}
+</header>
 
-<div class="home-intro">
-  <p class="home-copy">
-    <span class="home-greeting">Hi there! <span aria-hidden="true">👋</span></span>
-    We are <strong>DataVisards</strong>, a young research lab at
-    <a href="{{ lab.links.institution }}">HKUST</a>, directed by
-    <a href="{{ lab.faculty_pi.url }}">Dr. Arpit Narechania</a>.
-    We design and evaluate tools that help people collaborate with one another and with AI on data-driven analysis and decision-making, across domains. Here's our research footprint:
-  </p>
-</div>
-
-<section class="home-research" id="research">
+<section class="home-research" id="research" aria-labelledby="research-heading">
+  <div class="home-section-heading">
+    <h2 id="research-heading">Research areas</h2>
+  </div>
   <div class="theme-grid">
     {% for theme in site.data.research %}
     <article class="theme-card{% if theme.color %} theme-{{ theme.color }}{% endif %}{% if theme.placeholder %} theme-card-placeholder{% endif %}"{% if theme.placeholder %} aria-hidden="true"{% endif %}>

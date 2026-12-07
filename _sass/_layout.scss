@@ -30,6 +30,26 @@
   font-size: clamp(1.75rem, 4vw, 2.25rem);
 }
 
+// Four-strand divider (see _includes/strands.html).
+.strands {
+  display: block;
+  width: 100%;
+  height: 28px;
+  overflow: visible;
+}
+
+.strand {
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.strand-blue { stroke: $brand-blue; }
+.strand-red { stroke: $brand-red; }
+.strand-green { stroke: $brand-green; }
+.strand-orange { stroke: $brand-orange; }
+
 .content-panel {
   padding: 1.15rem 1.25rem 1.4rem;
   border: 1px solid $border-color;

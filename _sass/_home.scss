@@ -1,5 +1,88 @@
 .home .page-content {
-  padding-bottom: 1.2rem;
+  padding-top: 0;
+  padding-bottom: $space-16;
+}
+
+// Hero: the greeting and the mission on the left, the people of the lab on
+// the right, the strands divider below.
+.home-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 0 $space-48;
+  align-items: center;
+  padding-top: $space-32;
+}
+
+.home-hero-greeting {
+  @include type-caption;
+  margin: 0 0 $space-12;
+  color: $muted-color;
+
+  strong {
+    color: $text-color;
+    font-weight: $font-weight-semibold;
+  }
+}
+
+// Beside the network, "directed by …" starts its own line.
+.home-hero-greeting-line {
+  display: block;
+}
+
+.home-hero-title {
+  @include type-subhead;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.home-hero-strands {
+  grid-column: 1 / -1;
+  height: 28px;
+  margin-top: $space-24;
+}
+
+// Stacked: the text, then the people.
+@include media-query($on-laptop) {
+  .theme-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .home-hero {
+    grid-template-columns: 1fr;
+    row-gap: $space-24;
+  }
+
+  .home-hero-greeting {
+    text-wrap: balance;
+  }
+
+  .home-hero-greeting-line {
+    display: inline;
+  }
+
+  .home-hero-strands {
+    margin-top: 0;
+  }
+}
+
+@include media-query($on-palm) {
+  .home-section-heading {
+    flex-wrap: wrap;
+  }
+
+  .theme-grid,
+  .home-latest-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .theme-card {
+    min-height: auto;
+  }
+
+  .news-month {
+    grid-template-columns: 1fr;
+    row-gap: 0.2rem;
+  }
 }
 
 .home-intro {
@@ -295,31 +378,4 @@
       overflow-wrap: anywhere;
     }
   }
-}
-
-@include media-query($on-laptop) {
-  .theme-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@include media-query($on-palm) {
-  .home-section-heading {
-    flex-wrap: wrap;
-  }
-
-  .theme-grid,
-  .home-latest-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .theme-card {
-    min-height: auto;
-  }
-
-  .news-month {
-    grid-template-columns: 1fr;
-    row-gap: 0.2rem;
-  }
-
 }
