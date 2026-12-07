@@ -1,22 +1,11 @@
+// A publication in a list: a row, not a card. The title is the only large
+// element; one footer holds the area tags and plain text links.
 .publication-card {
   display: grid;
-  grid-template-columns: minmax(14rem, 34%) minmax(0, 1fr);
-  gap: 1.5rem;
-  padding: 1.35rem 0;
+  grid-template-columns: $thumb-width minmax(0, 1fr);
+  gap: $space-24;
+  padding: $space-24 0;
   border-top: 1px solid $border-color;
-}
-
-.pub-title {
-  font-family: $base-font-family;
-  font-size: 1.08rem;
-  font-weight: 650;
-  margin-bottom: 0.35rem;
-  line-height: 1.35;
-  overflow-wrap: anywhere;
-
-  a {
-    color: $text-color;
-  }
 }
 
 .pub-teaser {
@@ -24,90 +13,106 @@
   align-self: start;
   overflow: hidden;
   border: 1px solid $border-color;
-  border-radius: 10px;
-  background: $surface-color;
-  aspect-ratio: 16 / 10;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  border-radius: $radius-inner;
+  background: $sunken-color;
+  aspect-ratio: 16 / 9;
 
   img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.35s ease;
   }
 
   &:hover {
-    border-color: color-mix(in srgb, $accent-color 45%, $border-color);
-    box-shadow: var(--shadow-card);
-  }
-
-  &:hover img {
-    transform: scale(1.08);
+    border-color: $accent-color;
   }
 }
 
-.pub-meta {
+.pub-venue {
+  margin: 0 0 $space-4;
   color: $muted-color;
-  font-size: 0.88rem;
-  line-height: 1.5;
-  margin-bottom: 0.35rem;
+  @include type-overline;
+}
+
+.pub-title {
+  margin: 0 0 $space-4;
+  @include type-item-title;
+  overflow-wrap: anywhere;
+
+  a {
+    color: $text-color;
+
+    &:hover {
+      color: $action-color;
+      text-decoration: none;
+    }
+  }
+}
+
+.pub-authors {
+  margin: 0;
+  color: $muted-color;
 }
 
 .lab-author {
   color: $text-color;
-  font-weight: 750;
-  text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, $accent-color 55%, transparent);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 2px;
+  font-weight: $font-weight-semibold;
 }
 
 .contribution-note {
-  margin: -0.15rem 0 0.4rem;
+  margin: $space-4 0 0;
   color: $muted-color;
-  font-size: $min-font-size;
+  @include type-caption;
 }
 
 .pub-recognitions {
-  margin: 0 0 0.4rem;
+  @extend .theme-amber; // awards use the amber area's text shade
+  margin: $space-4 0 0;
 
   span,
   a {
-    color: var(--color-recognition);
-    font-size: $min-font-size;
-    font-weight: 600;
+    color: var(--theme);
+    @include type-caption;
+    font-weight: $font-weight-semibold;
   }
+}
 
-  a:hover {
-    color: var(--color-recognition);
-    text-decoration: underline;
-  }
+.pub-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-8 $space-16;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: $space-24;
 }
 
 .pub-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem 0.4rem;
-  margin-bottom: 0.45rem;
-}
-
-.pub-type {
-  display: inline-block;
-  padding: 0.12rem 0.42rem;
-  border-radius: 999px;
-  background: color-mix(in srgb, $muted-color 14%, $surface-color);
-  box-shadow: 0 0 0 1px color-mix(in srgb, $muted-color 32%, transparent);
-  color: $muted-color;
-  font-size: $min-font-size;
-  font-weight: 650;
-  line-height: 1.3;
+  gap: $space-8;
 }
 
 .pub-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem;
-  margin-top: 0.6rem;
+  gap: $space-8;
+}
+
+// In a list the actions are plain text links, not buttons.
+.pub-footer .pub-actions {
+  gap: $space-4 $space-16;
+  align-items: center;
+
+  .link-menu-panel {
+    right: 0;
+    left: auto;
+  }
+}
+
+.pub-link {
+  color: $action-color;
+  @include type-caption;
+  font-weight: $font-weight-semibold;
 }
 
 // Button: secondary by default; .icon-button-primary for the one main
@@ -421,13 +426,12 @@
 
 .pub-citation {
   margin: 0;
-  padding: 1rem;
+  padding: $space-16;
+  border-radius: $radius-inner;
   background: $sunken-color;
-  border-left: 3px solid $action-color;
   overflow-x: auto;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-  font-size: $min-font-size;
-  line-height: 1.45;
+  @include type-caption;
+  font-family: $code-font-family;
 
   code {
     font-family: inherit;
@@ -474,6 +478,10 @@
 .project-venue {
   color: $muted-color;
   font-weight: 600;
+}
+
+.project-header .pub-tags {
+  margin-top: $space-12;
 }
 
 .project-actions {
@@ -662,10 +670,6 @@
 }
 
 @include media-query($on-laptop) {
-  .publication-card {
-    grid-template-columns: 1fr;
-  }
-
   .filter-facets {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -689,8 +693,9 @@
 }
 
 @include media-query($on-palm) {
-  .pub-teaser {
-    max-width: 100%;
+  .publication-card {
+    grid-template-columns: 1fr;
+    gap: $space-16;
   }
 
   .filter-facets,
