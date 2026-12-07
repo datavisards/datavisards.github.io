@@ -110,23 +110,26 @@
   margin-top: 0.6rem;
 }
 
+// Button: secondary by default; .icon-button-primary for the one main
+// action in a group.
 .icon-button {
-  display: inline-block;
   display: inline-flex;
   align-items: center;
-  gap: 0.28rem;
-  padding: 0.28rem 0.52rem;
+  gap: $button-gap;
+  box-sizing: border-box;
+  min-height: $height-button;
+  padding: 0 $button-padding;
   border: 1px solid $border-color;
-  border-radius: 7px;
+  border-radius: $radius-pill;
   background: $surface-color;
   color: $text-color;
-  font-size: $min-font-size;
-  font-weight: 600;
-  line-height: 1;
+  @include type-caption;
+  font-weight: $font-weight-semibold;
+  cursor: pointer;
 
   svg {
-    width: 14px;
-    height: 14px;
+    width: $icon-size;
+    height: $icon-size;
     fill: none;
     stroke: currentColor;
     stroke-width: 1.8;
@@ -140,9 +143,21 @@
   }
 
   &:hover {
-    border-color: $action-color;
+    border-color: $accent-color;
     color: $action-color;
     text-decoration: none;
+  }
+}
+
+.icon-button-primary {
+  border-color: $action-color;
+  background: $action-color;
+  color: $on-action-color;
+
+  &:hover {
+    border-color: color-mix(in srgb, $action-color 85%, $text-color);
+    background: color-mix(in srgb, $action-color 85%, $text-color);
+    color: $on-action-color;
   }
 }
 
@@ -162,54 +177,63 @@
     &::after {
       width: 0;
       height: 0;
+      margin-left: $space-4;
       border-top: 4px solid currentColor;
       border-right: 3.5px solid transparent;
       border-left: 3.5px solid transparent;
-      opacity: 0.7;
       content: "";
     }
   }
 
-  &[open] > summary {
-    border-color: $action-color;
+  summary.pub-link {
+    display: inline-flex;
+    align-items: center;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  &[open] > .icon-button {
+    border-color: $accent-color;
     color: $action-color;
   }
 }
 
+// The one thing that floats: an open menu.
 .link-menu-panel {
   position: absolute;
-  top: calc(100% + 0.2rem);
+  top: calc(100% + #{$space-4});
   left: 0;
   z-index: 5;
   display: grid;
   width: max-content;
-  padding: 0.25rem;
+  padding: $space-4;
   border: 1px solid $border-color;
-  border-radius: 7px;
+  border-radius: $radius-inner;
   background: $surface-color;
-  box-shadow: 0 8px 20px color-mix(in srgb, black 14%, transparent);
+  box-shadow: $shadow-floating;
 
   a,
   button {
     display: flex;
     align-items: center;
-    gap: 0.4rem;
+    gap: $button-gap;
     box-sizing: border-box;
-    padding: 0.4rem 0.55rem;
+    padding: $space-8;
     border: 0;
-    border-radius: 5px;
+    border-radius: $radius-inner;
     background: none;
     color: $text-color;
-    font-family: inherit;
-    font-size: $min-font-size;
-    font-weight: 600;
+    @include type-caption;
+    font-weight: $font-weight-semibold;
     text-align: left;
     white-space: nowrap;
     cursor: pointer;
 
     svg {
-      width: 14px;
-      height: 14px;
+      width: $icon-size;
+      height: $icon-size;
       flex: none;
     }
 
@@ -219,21 +243,10 @@
     }
 
     &:hover {
-      background: color-mix(in srgb, $action-color 12%, $surface-color);
+      background: $sunken-color;
       color: $action-color;
       text-decoration: none;
     }
-  }
-}
-
-.icon-button-primary {
-  border-color: $action-color;
-  background: $action-color;
-  color: $on-action-color;
-
-  &:hover {
-    color: $on-action-color;
-    opacity: 0.88;
   }
 }
 
@@ -521,12 +534,12 @@
   }
 }
 
-.project-abstract {
-  font-size: 1.03rem;
-}
-
 .copy-button {
   cursor: pointer;
+}
+
+.project-abstract {
+  font-size: 1.03rem;
 }
 
 .video-embed {
