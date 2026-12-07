@@ -13,8 +13,9 @@ core:
   - name: Fengjie Wang
     program: PhD CSE
     period: "2025-"
-    website: https://ff0820.github.io/
+    website: https://fengjiewang.com/
     photo: /assets/images/people/fengjie.jpg
+    photo_fun: /assets/images/people/fun/fengjie.jpeg
   - name: Jieliang Yin
     program: PhD IIP
     period: "2025-"
