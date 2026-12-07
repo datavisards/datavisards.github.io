@@ -1,18 +1,18 @@
 .sponsor-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
-  gap: 1rem;
-  margin-top: 1.4rem;
+  gap: $space-16;
+  margin-top: $space-24;
 }
 
 .sponsor-card {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 1.25rem;
+  padding: $space-24;
   border: 1px solid $border-color;
-  border-radius: 10px;
-  background: #fff;
+  border-radius: $radius-container;
+  background: $logo-paper;
   aspect-ratio: 16 / 9;
 }
 
@@ -31,6 +31,5 @@
 
   &:hover {
     text-decoration: none;
-    opacity: 0.85;
   }
 }
