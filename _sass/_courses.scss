@@ -1,57 +1,41 @@
 .course-columns {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.75rem 1.25rem;
+  gap: $space-32 $space-24;
   align-items: start;
-  margin-top: 0.25rem;
+  margin-top: $space-4;
 }
 
 .course-column > h2 {
-  margin: 0 0 0.75rem;
-  padding: 0 0 0.35rem;
-  border-bottom: 1px solid $border-color;
-  font-size: 1.05rem;
+  margin: 0 0 $space-12;
 }
 
 .course-list {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: $space-16;
 }
 
 .course-card {
-  padding: 1rem 1.1rem;
+  padding: $space-16;
   border: 1px solid $border-color;
-  border-radius: 10px;
+  border-radius: $radius-container;
   background: $surface-color;
 }
 
 .course-name {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.2rem 0.5rem;
+  gap: $space-4 $space-8;
   align-items: baseline;
-  margin: 0 0 0.7rem;
+  margin: 0 0 $space-12;
   padding: 0;
-  font-size: 1.05rem;
-  font-weight: 450;
-  line-height: 1.35;
-}
-
-.course-code {
-  font-weight: 700;
-  color: $text-color;
-}
-
-.course-title {
-  color: $text-color;
 }
 
 .course-note {
-  margin: -0.35rem 0 0.7rem;
+  margin: -$space-4 0 $space-12;
   color: $muted-color;
-  font-size: $min-font-size;
-  line-height: 1.45;
+  @include type-caption;
 }
 
 .course-offerings {
@@ -60,7 +44,7 @@
   list-style: none;
 
   li {
-    padding: 0.45rem 0;
+    padding: $space-8 0;
     border-top: 1px solid $border-color;
   }
 }
@@ -68,25 +52,24 @@
 .course-offering-main {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.45rem;
+  gap: $space-8;
   align-items: baseline;
 }
 
 .course-status {
-  color: $action-color;
-  font-size: $min-font-size;
-  font-weight: 600;
+  @include type-caption;
+  font-weight: $font-weight-semibold;
 }
 
 .course-tas {
-  margin: 0.2rem 0 0;
+  margin: $space-4 0 0;
   color: $muted-color;
-  font-size: $min-font-size;
+  @include type-caption;
 }
 
 @include media-query($on-palm) {
   .course-columns {
     grid-template-columns: 1fr;
-    gap: 1.5rem;
+    gap: $space-24;
   }
 }
