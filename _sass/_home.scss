@@ -7,14 +7,14 @@
 // the right.
 .home-hero {
   display: grid;
-  grid-template-columns: 22.5rem minmax(0, 1fr);
+  grid-template-columns: 28.5rem minmax(0, 1fr);
   gap: 0 $space-48;
   align-items: center;
   padding-top: $space-32;
 }
 
 .home-hero-greeting {
-  @include type-caption;
+  @include type-body;
   margin: 0 0 $space-8;
   color: $muted-color;
 
@@ -30,8 +30,9 @@
 }
 
 .home-hero-title {
-  @include type-caption;
+  @include type-body;
   margin: 0;
+  font-weight: $font-weight-regular;
   text-wrap: balance;
 }
 
