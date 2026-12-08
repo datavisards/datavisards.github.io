@@ -240,14 +240,21 @@ $swoosh: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewB
 // Footer: the invitation and social links on top; the two marks and the
 // small print below a hairline.
 .site-footer {
+  position: relative;
   margin-top: $space-48;
   padding: $space-32 0;
-  border-top: 1px solid $border-color;
   background: $surface-color;
 
   p {
     margin: 0;
   }
+}
+
+// The strands straddle the footer's top edge in place of a border.
+.footer-strands {
+  position: absolute;
+  top: -14px;
+  left: 0;
 }
 
 .footer-row {
