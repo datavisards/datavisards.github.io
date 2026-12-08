@@ -13,27 +13,9 @@
   padding-top: $space-32;
 }
 
-.home-hero-greeting {
-  @include type-body;
-  margin: 0 0 $space-8;
-  color: $muted-color;
-
-  strong {
-    color: $text-color;
-    font-weight: $font-weight-semibold;
-  }
-}
-
-// Beside the network, "directed by …" starts its own line.
-.home-hero-greeting-line {
-  display: block;
-}
-
-.home-hero-title {
+.home-hero-copy {
   @include type-body;
   margin: 0;
-  font-weight: $font-weight-regular;
-  text-wrap: balance;
 }
 
 // Stacked: the text, then the people.
@@ -41,14 +23,6 @@
   .home-hero {
     grid-template-columns: 1fr;
     row-gap: $space-24;
-  }
-
-  .home-hero-greeting {
-    text-wrap: balance;
-  }
-
-  .home-hero-greeting-line {
-    display: inline;
   }
 }
 
