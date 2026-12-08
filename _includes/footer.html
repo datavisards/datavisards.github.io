@@ -1,9 +1,24 @@
 {% assign lab = site.data.lab %}
 <footer class="site-footer">
   {% include strands.html class="footer-strands" %}
-  <div class="container">
-    <div class="footer-row">
+  <div class="container footer-content">
+    <div class="footer-marks">
+      <a class="footer-story" href="{{ '/logo/' | relative_url }}" aria-label="Data Visards logo: read its story">
+        <img src="{{ '/assets/images/logos/logo.svg' | relative_url }}" alt="Data Visards logo" width="148" height="103">
+      </a>
+      <a class="footer-hkust" href="{{ lab.links.institution }}" aria-label="HKUST">
+        <img class="footer-hkust-logo footer-hkust-logo--light" src="{{ '/assets/images/sponsors/hkust.png' | relative_url }}" alt="HKUST logo" width="1132" height="377">
+        <img class="footer-hkust-logo footer-hkust-logo--dark" src="{{ '/assets/images/sponsors/hkust-white.png' | relative_url }}" alt="HKUST logo" width="1132" height="377">
+      </a>
+    </div>
+    <div class="footer-community">
       {% include join-blurb.html %}
+      <p class="footer-legal">
+        Want to make an edit?
+        <a href="https://github.com/datavisards/datavisards.github.io">Contribute on GitHub.</a>
+      </p>
+      <p class="footer-legal">&copy; {{ 'now' | date: '%Y' }} {{ lab.footer.copyright_holder }}</p>
+    </div>
     <div class="footer-social" aria-label="Social media">
       <a class="footer-social-link" href="https://github.com/DataVisards" aria-label="GitHub: DataVisards">
         <span class="footer-social-icon footer-social-icon-github">{% include icon.html name='github' %}</span>
@@ -25,25 +40,6 @@
         <span class="footer-social-icon footer-social-icon-bluesky">{% include icon.html name='bluesky' %}</span>
         datavisards.bsky.social
       </a>
-    </div>
-    </div>
-    <div class="footer-row footer-base">
-      <div class="footer-marks">
-        <a class="footer-story" href="{{ '/logo/' | relative_url }}" aria-label="Data Visards logo: read its story">
-          <img src="{{ '/assets/images/logos/logo.svg' | relative_url }}" alt="Data Visards logo" width="148" height="103">
-        </a>
-        <a class="footer-hkust" href="{{ lab.links.institution }}" aria-label="HKUST">
-          <img class="footer-hkust-logo footer-hkust-logo--light" src="{{ '/assets/images/sponsors/hkust.png' | relative_url }}" alt="HKUST logo" width="1132" height="377">
-          <img class="footer-hkust-logo footer-hkust-logo--dark" src="{{ '/assets/images/sponsors/hkust-white.png' | relative_url }}" alt="HKUST logo" width="1132" height="377">
-        </a>
-      </div>
-      <p class="footer-legal">
-        <span>
-          Want to make an edit?
-          <a href="https://github.com/datavisards/datavisards.github.io">Contribute on GitHub.</a>
-        </span>
-        <span class="footer-copy">&copy; {{ 'now' | date: '%Y' }} {{ lab.footer.copyright_holder }}</span>
-      </p>
     </div>
   </div>
 </footer>

@@ -257,63 +257,22 @@ $swoosh: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewB
   left: 0;
 }
 
-.footer-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: $space-16 $space-32;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.footer-base {
-  margin-top: $space-24;
-  padding-top: $space-24;
-  border-top: 1px solid $border-color;
-}
-
-.join-blurb {
-  font-weight: $font-weight-semibold;
-}
-
-.footer-social {
-  display: flex;
-  flex-wrap: wrap;
-  gap: $space-8 $space-24;
-  @include type-caption;
-  font-weight: $font-weight-semibold;
-}
-
-.footer-social-link {
-  display: inline-flex;
-  gap: $button-gap;
+// The marks on the left, the invitation in the middle, the lab's handles on
+// the right.
+.footer-content {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: $space-24 $space-32;
   align-items: center;
 }
-
-.footer-social-icon {
-  display: inline-flex;
-  color: $text-color;
-  line-height: 0;
-
-  svg {
-    width: $icon-size;
-    height: $icon-size;
-    fill: currentColor;
-  }
-
-  .youtube-mark { fill: #ff0033; }
-  .youtube-play { fill: #fff; }
-}
-
-.footer-social-icon-linkedin { color: #0a66c2; }
-.footer-social-icon-twitter { color: #1d9bf0; }
-.footer-social-icon-bluesky { color: #1687ff; }
 
 // Lab mark and HKUST sit side by side with clear space between them, so
 // neither reads as part of the other.
 .footer-marks {
   display: flex;
-  gap: $space-32;
+  gap: $space-24;
   align-items: center;
+  justify-self: start;
 }
 
 .footer-story,
@@ -340,14 +299,78 @@ $swoosh: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewB
   display: none;
 }
 
-.footer-legal {
+.footer-community {
   display: flex;
-  flex-wrap: wrap;
-  gap: $space-4 $space-16;
+  flex-direction: column;
+  gap: $space-4;
+  align-items: center;
+  text-align: center;
+}
+
+.join-blurb a {
+  font-weight: $font-weight-semibold;
+}
+
+.footer-legal {
   color: $muted-color;
   @include type-caption;
 
   a {
     font-weight: $font-weight-semibold;
+  }
+}
+
+.footer-social {
+  display: grid;
+  gap: $space-8;
+  justify-self: end;
+}
+
+.footer-social-link {
+  display: inline-flex;
+  gap: $space-8;
+  align-items: center;
+}
+
+.footer-social-icon {
+  display: inline-flex;
+  color: $text-color;
+  line-height: 0;
+
+  svg {
+    width: $space-16;
+    height: $space-16;
+    fill: currentColor;
+  }
+
+  .youtube-mark { fill: #ff0033; }
+  .youtube-play { fill: #fff; }
+}
+
+.footer-social-icon-linkedin { color: #0a66c2; }
+.footer-social-icon-twitter { color: #1d9bf0; }
+.footer-social-icon-bluesky { color: #1687ff; }
+
+// The middle column gives way before the marks and handles do.
+@include media-query($on-laptop) {
+  .footer-content {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+}
+
+// Stacked and left-aligned on phones.
+@include media-query($on-palm) {
+  .footer-content {
+    grid-template-columns: 1fr;
+    justify-items: start;
+  }
+
+  .footer-community {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .footer-social {
+    justify-self: start;
   }
 }
