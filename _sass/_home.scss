@@ -4,10 +4,10 @@
 }
 
 // Hero: the greeting and the mission on the left, the people of the lab on
-// the right, the strands divider below.
+// the right.
 .home-hero {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-columns: 22.5rem minmax(0, 1fr);
   gap: 0 $space-48;
   align-items: center;
   padding-top: $space-32;
@@ -15,7 +15,7 @@
 
 .home-hero-greeting {
   @include type-caption;
-  margin: 0 0 $space-12;
+  margin: 0 0 $space-8;
   color: $muted-color;
 
   strong {
@@ -30,15 +30,9 @@
 }
 
 .home-hero-title {
-  @include type-subhead;
+  @include type-caption;
   margin: 0;
   text-wrap: balance;
-}
-
-.home-hero-strands {
-  grid-column: 1 / -1;
-  height: 28px;
-  margin-top: $space-24;
 }
 
 // Stacked: the text, then the people.
@@ -55,10 +49,6 @@
   .home-hero-greeting-line {
     display: inline;
   }
-
-  .home-hero-strands {
-    margin-top: 0;
-  }
 }
 
 // Hero network (see _includes/hero-network.html): faces joined by curved
@@ -73,7 +63,7 @@
 
   &.is-woven {
     display: block;
-    height: 192px;
+    height: 128px;
   }
 }
 
