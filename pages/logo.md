@@ -41,9 +41,9 @@ parts:
     <div class="logo-stage-item">
       <p class="logo-tile-name">Short name</p>
       <figure class="logo-tile logo-tile--wordmark">
-        <div class="logo-figure" data-logo-mark="{{ '/assets/images/logos/branding.html' | relative_url }}">
-          <img class="logo-img-light" src="{{ '/assets/images/logos/lockup-short.svg' | relative_url }}" alt="Visards">
-          <img class="logo-img-dark" src="{{ '/assets/images/logos/lockup-short-dark.svg' | relative_url }}" alt="Visards">
+        <div class="logo-figure" data-logo-mark="{{ '/assets/images/logos/logo-visards.html' | relative_url }}">
+          <img class="logo-img-light" src="{{ '/assets/images/logos/logo-visards.svg' | relative_url }}" alt="Visards">
+          <img class="logo-img-dark" src="{{ '/assets/images/logos/logo-visards-dark.svg' | relative_url }}" alt="Visards">
         </div>
       </figure>
     </div>
