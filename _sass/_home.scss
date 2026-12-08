@@ -254,7 +254,7 @@
     @include type-body;
     margin: 0 0 $space-4;
     color: var(--theme);
-    font-weight: $font-weight-semibold;
+    font-weight: $font-weight-bold;
   }
 
   p {
@@ -316,6 +316,7 @@
   }
 
   strong {
+    font-weight: $font-weight-bold;
     overflow-wrap: anywhere;
   }
 

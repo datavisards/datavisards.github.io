@@ -30,7 +30,7 @@
 
 .pub-title {
   margin: 0 0 $space-4;
-  @include type-item-title;
+  @include type-subhead;
   overflow-wrap: anywhere;
 
   a {
@@ -51,7 +51,7 @@
 
 .lab-author {
   color: $text-color;
-  font-weight: $font-weight-semibold;
+  font-weight: $font-weight-bold;
   text-decoration: underline;
   text-decoration-color: color-mix(in srgb, $accent-color 55%, transparent);
   text-decoration-thickness: 2px;
@@ -255,7 +255,7 @@ section > h2 {
   margin: 0 0 $space-4;
   padding: 0;
   @include type-body;
-  font-weight: $font-weight-semibold;
+  font-weight: $font-weight-bold;
 }
 }
 
@@ -403,7 +403,7 @@ section > h2 {
   h3 {
     padding: 0;
     @include type-body;
-    font-weight: $font-weight-semibold;
+    font-weight: $font-weight-bold;
   }
 }
 

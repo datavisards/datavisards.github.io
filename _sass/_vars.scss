@@ -33,42 +33,35 @@ $tint-card: 6%;
 $tint-tag: 12%;
 $tint-ring: 35%;
 
-// Type. Quicksand (the logo's typeface) for headings, Inter for anything
-// you read. Both are self-hosted (see _fonts.scss).
+// Type. Inter throughout, self-hosted (see _fonts.scss). Hierarchy comes
+// from size and weight, not from a second typeface.
 $system-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 $base-font-family: "Inter", $system-font-family;
-$heading-font-family: "Quicksand", $system-font-family;
 $code-font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
 $font-weight-regular: 400;
-$font-weight-semibold: 600;
+$font-weight-semibold: 600; // buttons, links, tags, labels
+$font-weight-bold: 700;     // headings, titles, names
 
-// Six sizes, each with one line height. Include these instead of setting
+// Five sizes, each with one line height. Include these instead of setting
 // font-size by hand.
 @mixin type-title { // page titles
-  font-family: $heading-font-family;
+  font-family: $base-font-family;
   font-size: clamp(2rem, 4vw, 2.5rem); // 40px
-  font-weight: $font-weight-semibold;
+  font-weight: $font-weight-bold;
   line-height: 1.2; // 48px
 }
 
 @mixin type-headline { // section and panel headings
-  font-family: $heading-font-family;
-  font-size: 1.75rem; // 28px
-  font-weight: $font-weight-semibold;
-  line-height: (36 / 28);
+  font-family: $base-font-family;
+  font-size: 1.5rem; // 24px
+  font-weight: $font-weight-bold;
+  line-height: (32 / 24);
 }
 
-@mixin type-subhead { // card titles; the smallest Quicksand
-  font-family: $heading-font-family;
-  font-size: 1.25rem; // 20px
-  font-weight: $font-weight-semibold;
-  line-height: 1.4; // 28px
-}
-
-@mixin type-item-title { // publication titles in a list; the largest Inter
+@mixin type-subhead { // titles of works: publications, software, courses
   font-family: $base-font-family;
   font-size: 1.125rem; // 18px
-  font-weight: $font-weight-semibold;
+  font-weight: $font-weight-bold;
   line-height: (24 / 18);
 }
 
