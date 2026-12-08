@@ -1,18 +1,18 @@
 .software-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(16.5rem, 1fr));
-  gap: 1rem;
-  margin-top: 1.15rem;
+  gap: $space-16;
+  margin-top: $space-16;
 }
 
 .software-card {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  padding: 0.75rem;
+  padding: $space-16;
   border: 1px solid $border-color;
-  border-radius: 10px;
-  background: var(--color-elevated);
+  border-radius: $radius-container;
+  background: $surface-color;
 }
 
 .software-card-main {
@@ -24,63 +24,51 @@
   text-decoration: none;
 }
 
-.software-card-has-demo .software-card-main:hover {
-  text-decoration: none;
+// A card with a demo is clickable: accent border, action-colour title.
+.software-card-has-demo:hover {
+  border-color: $accent-color;
+
+  .software-card-main {
+    text-decoration: none;
+  }
+
+  .software-name {
+    color: $action-color;
+  }
 }
 
 .software-teaser {
   display: block;
   overflow: hidden;
   border: 1px solid $border-color;
-  border-radius: 8px;
-  background: var(--color-elevated);
-  aspect-ratio: 16 / 10;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  border-radius: $radius-inner;
+  background: $sunken-color;
+  aspect-ratio: 16 / 9;
 
   img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.35s ease;
-  }
-}
-
-.software-card-has-demo:hover .software-teaser {
-  border-color: color-mix(in srgb, $accent-color 45%, $border-color);
-  box-shadow: var(--shadow-card);
-
-  img {
-    transform: scale(1.08);
   }
 }
 
 .software-name {
-  margin: 0.7rem 0 0.28rem;
-  font-family: $base-font-family;
-  font-size: 1.02rem;
-  font-weight: 650;
-  line-height: 1.3;
+  margin: $space-12 0 $space-4;
+  @include type-subhead;
   overflow-wrap: anywhere;
-  color: var(--color-heading);
 }
 
 .software-copy {
   flex: 1 1 auto;
-  margin: 0 0 0.7rem;
-  color: $grey-color;
-  font-size: 0.88rem;
-  line-height: 1.45;
+  margin: 0 0 $space-12;
+  color: $muted-color;
+  @include type-caption;
 }
 
 .software-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem;
-
-  .icon-button svg {
-    width: 17px;
-    height: 17px;
-  }
+  gap: $space-8;
 }
 
 .software-github > svg {
@@ -91,9 +79,8 @@
 .github-stars {
   display: none;
   align-items: center;
-  gap: 0.18rem;
-  margin-left: 0.12rem;
-  color: #b45309;
+  gap: $space-4;
+  margin-left: $space-4;
   font-variant-numeric: tabular-nums;
 
   &:not([hidden]) {
@@ -101,52 +88,7 @@
   }
 
   svg {
-    width: 15px;
-    height: 15px;
-    fill: #eab308;
+    fill: $brand-yellow;
     stroke: none;
-  }
-}
-
-.software-package {
-  svg {
-    width: 18px;
-    height: 18px;
-    stroke: #ea580c;
-    stroke-width: 2;
-  }
-
-  &:hover {
-    border-color: #ea580c;
-    color: #c2410c;
-
-    svg {
-      stroke: #ea580c;
-    }
-  }
-}
-
-[data-theme="dark"] {
-  .github-stars {
-    color: #facc15;
-
-    svg {
-      fill: #facc15;
-    }
-  }
-
-  .software-package {
-    svg {
-      stroke: #fb923c;
-    }
-
-    &:hover {
-      border-color: #fb923c;
-      color: #fdba74;
-
-      svg {
-        stroke: #fb923c;
-      }
-    }
   }
 }

@@ -1,0 +1,15 @@
+{%- comment -%}
+  The lab as a network of threads: everyone's face, all the same size, joined
+  by coloured strands that fan out from the first person in the centre. Each face links to the People page and shows its name on
+  hover. site.js lays the network out and moves it; without it the faces are
+  a plain row.
+  Usage: {% include hero-network.html people=site.data.people.core first="Name" %}
+{%- endcomment -%}
+<div class="hero-network" data-hero-network>
+  <svg class="hero-network-threads" aria-hidden="true" focusable="false"></svg>
+  {% for person in include.people %}
+  <a draggable="false" class="hero-network-face{% if person.name == include.first %} is-first{% endif %}" href="{{ '/people/' | relative_url }}" aria-label="{{ person.name }}" data-name="{{ person.name }}">
+    <img src="{{ person.photo | default: '/assets/images/people/placeholder.svg' | relative_url }}" alt="" width="48" height="48" draggable="false">
+  </a>
+  {% endfor %}
+</div>

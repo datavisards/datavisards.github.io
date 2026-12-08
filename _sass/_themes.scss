@@ -1,62 +1,76 @@
-// Shared research-theme colors (homepage cards + publication tags).
-// Use .theme-card.theme-* so colors beat the card's fallback --theme.
-.theme-violet,
-.theme-card.theme-violet { --theme: #7a5a96; }
-.theme-orange,
-.theme-card.theme-orange { --theme: #c06b3a; }
+// Research-area colours (homepage cards and tags).
+//
+// The eight areas use the brand's category colours 1 to 8, each once; the
+// ninth (Silver) is for "other". Logo hues keep the meaning the logo gives
+// them: blue = design, red = data, green = people, orange = compute,
+// amber = interaction. Red-blind readers can confuse coffee with red; areas
+// are always labelled, so the two may sit side by side.
+//
+//   --theme       text shade (AA on its tint); one per mode
+//   --theme-fill  the brand colour itself; the same in both modes
+//
+// Tints are mixed into the lighter neutral: the fill into the page colour
+// in light mode, the text shade into the surface in dark mode. Use
+// .theme-card.theme-* so colours beat the card's fallback.
 .theme-blue,
-.theme-card.theme-blue { --theme: #3d6494; }
-.theme-brown,
-.theme-card.theme-brown { --theme: #8b5a2b; }
-.theme-slate,
-.theme-card.theme-slate { --theme: #4e6870; }
-.theme-pink,
-.theme-card.theme-pink { --theme: #b85a78; }
-.theme-teal,
-.theme-card.theme-teal { --theme: #2d7a74; }
-.theme-gold,
-.theme-card.theme-gold { --theme: #a07a32; }
+.theme-card.theme-blue { --theme: #1a6496; --theme-fill: #{$brand-blue}; }
+.theme-orange,
+.theme-card.theme-orange { --theme: #a0510b; --theme-fill: #{$brand-orange}; }
+.theme-green,
+.theme-card.theme-green { --theme: #196f3d; --theme-fill: #{$brand-green}; }
 .theme-red,
-.theme-card.theme-red { --theme: #b85a54; }
-.theme-grey,
-.theme-card.theme-grey { --theme: #6b7280; }
+.theme-card.theme-red { --theme: #a93226; --theme-fill: #{$brand-red}; }
+.theme-purple,
+.theme-card.theme-purple { --theme: #7d3c98; --theme-fill: #{$brand-purple}; }
+.theme-amber,
+.theme-card.theme-amber { --theme: #7d6200; --theme-fill: #{$brand-yellow}; }
+.theme-coffee,
+.theme-card.theme-coffee { --theme: #74433b; --theme-fill: #{$brand-coffee}; }
+.theme-asphalt,
+.theme-card.theme-asphalt { --theme: #34495e; --theme-fill: #{$brand-asphalt}; }
+.theme-silver,
+.theme-card.theme-silver { --theme: #5f6770; --theme-fill: #{$brand-silver}; }
 
 [data-theme="dark"] {
-  .theme-violet,
-  .theme-card.theme-violet { --theme: #d8b4fe; }
-  .theme-orange,
-  .theme-card.theme-orange { --theme: #fdba74; }
   .theme-blue,
-  .theme-card.theme-blue { --theme: #7dd3fc; }
-  .theme-brown,
-  .theme-card.theme-brown { --theme: #e0b07a; }
-  .theme-slate,
-  .theme-card.theme-slate { --theme: #94a3b8; }
-  .theme-pink,
-  .theme-card.theme-pink { --theme: #f9a8d4; }
-  .theme-teal,
-  .theme-card.theme-teal { --theme: #5eead4; }
-  .theme-gold,
-  .theme-card.theme-gold { --theme: #facc15; }
+  .theme-card.theme-blue { --theme: #6db3e3; }
+  .theme-orange,
+  .theme-card.theme-orange { --theme: #f0a35e; }
+  .theme-green,
+  .theme-card.theme-green { --theme: #58d68d; }
   .theme-red,
-  .theme-card.theme-red { --theme: #fca5a5; }
-  .theme-grey,
-  .theme-card.theme-grey { --theme: #9ca3af; }
+  .theme-card.theme-red { --theme: #ef8b80; }
+  .theme-purple,
+  .theme-card.theme-purple { --theme: #d2b4de; }
+  .theme-amber,
+  .theme-card.theme-amber { --theme: #f7dc6f; }
+  .theme-coffee,
+  .theme-card.theme-coffee { --theme: #e0c3bd; }
+  .theme-asphalt,
+  .theme-card.theme-asphalt { --theme: #aeb6bf; }
+  .theme-silver,
+  .theme-card.theme-silver { --theme: #d5d8dc; }
+}
 
-  .theme-tag {
-    background: color-mix(in srgb, var(--theme) 28%, var(--color-background));
-    box-shadow: 0 0 0 1px color-mix(in srgb, var(--theme) 55%, transparent);
-  }
+// Tag: a filled block with no outline and squarer corners, so it cannot be
+// mistaken for a button. Neutral unless a .theme-* class colours it.
+// Zero-specificity fallback so .theme-* classes always win.
+:where(.theme-tag) {
+  --theme: var(--color-muted);
+  --theme-fill: var(--color-muted);
 }
 
 .theme-tag {
   display: inline-block;
-  padding: 0.12rem 0.42rem;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--theme) 22%, var(--color-elevated));
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--theme) 42%, transparent);
+  padding: 0 $space-8;
+  border-radius: $radius-inner;
+  background: color-mix(in srgb, var(--theme-fill) $tint-tag, $background-color);
   color: var(--theme);
-  font-size: $min-font-size;
-  font-weight: 650;
-  line-height: 1.3;
+  @include type-caption;
+  font-weight: $font-weight-semibold;
+  line-height: $height-tag;
+}
+
+[data-theme="dark"] .theme-tag {
+  background: color-mix(in srgb, var(--theme) $tint-tag, $surface-color);
 }

@@ -1,57 +1,45 @@
 {% assign lab = site.data.lab %}
 <footer class="site-footer">
+  {% include strands.html class="footer-strands" %}
   <div class="container footer-content">
     <div class="footer-marks">
-      <a class="footer-story" href="{{ '/logo/' | relative_url }}" aria-label="Visards logo">
-        <img src="{{ '/assets/images/logos/logo.svg' | relative_url }}" alt="DataVisards logo">
+      <a class="footer-story" href="{{ '/logo/' | relative_url }}" aria-label="DataVisards logo: read its story">
+        <img src="{{ '/assets/images/logos/logo.svg' | relative_url }}" alt="DataVisards logo" width="148" height="103">
       </a>
       <a class="footer-hkust" href="{{ lab.links.institution }}" aria-label="HKUST">
-        <span class="footer-hkust-card">
-          <img src="{{ '/assets/images/sponsors/hkust.png' | relative_url }}" alt="HKUST logo">
-        </span>
+        <img class="footer-hkust-logo footer-hkust-logo--light" src="{{ '/assets/images/sponsors/hkust.png' | relative_url }}" alt="HKUST logo" width="1132" height="377">
+        <img class="footer-hkust-logo footer-hkust-logo--dark" src="{{ '/assets/images/sponsors/hkust-white.png' | relative_url }}" alt="HKUST logo" width="1132" height="377">
       </a>
     </div>
     <div class="footer-community">
       {% include join-blurb.html %}
-      <p class="footer-edit">
+      <p class="footer-legal">
         Want to make an edit?
         <a href="https://github.com/datavisards/datavisards.github.io">Contribute on GitHub.</a>
       </p>
-      <p class="footer-copy">&copy; {{ 'now' | date: '%Y' }} {{ lab.footer.copyright_holder }}</p>
+      <p class="footer-legal">&copy; {{ 'now' | date: '%Y' }} {{ lab.footer.copyright_holder }}</p>
     </div>
-    <div class="footer-meta">
-      <div class="footer-social" aria-label="Social media">
-        <span class="footer-social-group">
-          <span class="footer-social-icon">{% include icon.html name='github' %}</span>
-          <span class="footer-social-links">
-            <a href="https://github.com/DataVisards" aria-label="GitHub: DataVisards">DataVisards</a>
-          </span>
-        </span>
-        <span class="footer-social-group">
-          <span class="footer-social-icon footer-social-icon-linkedin">{% include icon.html name='linkedin' %}</span>
-          <span class="footer-social-links">
-            <a href="https://www.linkedin.com/company/datavisards" aria-label="LinkedIn: DataVisards">DataVisards</a>
-          </span>
-        </span>
-        <span class="footer-social-group">
-          <span class="footer-social-icon footer-social-icon-youtube">{% include icon.html name='youtube' %}</span>
-          <span class="footer-social-links">
-            <a href="https://www.youtube.com/@DataVisards" aria-label="YouTube: DataVisards">@DataVisards</a>
-          </span>
-        </span>
-        <span class="footer-social-group">
-          <span class="footer-social-icon footer-social-icon-twitter">{% include icon.html name='twitter' %}</span>
-          <span class="footer-social-links">
-            <a href="https://twitter.com/DataVisards" aria-label="Twitter: DataVisards">@DataVisards</a>
-          </span>
-        </span>
-        <span class="footer-social-group">
-          <span class="footer-social-icon footer-social-icon-bluesky">{% include icon.html name='bluesky' %}</span>
-          <span class="footer-social-links">
-            <a href="https://bsky.app/profile/datavisards.bsky.social" aria-label="Bluesky: datavisards.bsky.social">datavisards.bsky.social</a>
-          </span>
-        </span>
-      </div>
+    <div class="footer-social" aria-label="Social media">
+      <a class="footer-social-link" href="https://github.com/DataVisards" aria-label="GitHub: DataVisards">
+        <span class="footer-social-icon footer-social-icon-github">{% include icon.html name='github' %}</span>
+        DataVisards
+      </a>
+      <a class="footer-social-link" href="https://www.linkedin.com/company/datavisards" aria-label="LinkedIn: DataVisards">
+        <span class="footer-social-icon footer-social-icon-linkedin">{% include icon.html name='linkedin' %}</span>
+        DataVisards
+      </a>
+      <a class="footer-social-link" href="https://www.youtube.com/@DataVisards" aria-label="YouTube: @DataVisards">
+        <span class="footer-social-icon footer-social-icon-youtube">{% include icon.html name='youtube' %}</span>
+        @DataVisards
+      </a>
+      <a class="footer-social-link" href="https://twitter.com/DataVisards" aria-label="Twitter: @DataVisards">
+        <span class="footer-social-icon footer-social-icon-twitter">{% include icon.html name='twitter' %}</span>
+        @DataVisards
+      </a>
+      <a class="footer-social-link" href="https://bsky.app/profile/datavisards.bsky.social" aria-label="Bluesky: datavisards.bsky.social">
+        <span class="footer-social-icon footer-social-icon-bluesky">{% include icon.html name='bluesky' %}</span>
+        datavisards.bsky.social
+      </a>
     </div>
   </div>
 </footer>

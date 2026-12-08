@@ -1,194 +1,243 @@
 .home .page-content {
-  padding-bottom: 1.2rem;
+  padding-top: 0;
+  padding-bottom: $space-16;
 }
 
-.home-intro {
-  max-width: none;
+// Hero: the greeting and the mission on the left, the people of the lab on
+// the right.
+.home-hero {
+  display: grid;
+  grid-template-columns: 28.5rem minmax(0, 1fr);
+  gap: 0 $space-48;
+  align-items: center;
+  padding-top: $space-32;
+}
+
+.home-hero-copy {
+  @include type-body;
   margin: 0;
-  padding: 0 0 0.85rem;
 }
 
-.home-copy {
-  margin: 0;
-  color: $text-color;
-  font-size: 1rem;
-  line-height: 1.55;
+// Stacked: the text, then the people.
+@include media-query($on-laptop) {
+  .home-hero {
+    grid-template-columns: 1fr;
+    row-gap: $space-24;
+  }
 }
 
-.home-greeting {
-  margin-right: 0.2rem;
-  color: $brand-color;
-  font-weight: 700;
+// Hero network (see _includes/hero-network.html): faces joined by curved
+// threads. Without site.js the faces are a plain row; with it (.is-woven) the
+// script positions them and draws the threads.
+.hero-network {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-8;
+  justify-content: center;
+
+  &.is-woven {
+    display: block;
+    height: 128px;
+  }
+}
+
+.hero-network-threads {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+
+  .is-woven & {
+    display: block;
+  }
+}
+
+// The threads between neighbours are quiet; the ones that cross the whole
+// network carry the colour.
+.hero-network-thread {
+  fill: none;
+  stroke: $border-color;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.hero-network-face {
+  position: relative;
+  display: block;
+  width: $space-48;
+  height: $space-48;
+
+  .is-woven & {
+    position: absolute;
+    top: 0;
+    left: 0;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+  }
+
+  // Small anonymous dots stand for everyone else; site.js adds them.
+  &.hero-network-dot {
+    width: $space-12;
+    height: $space-12;
+    border: 1px solid $muted-color;
+    border-radius: $radius-pill;
+    background: $border-color;
+    box-sizing: border-box;
+  }
+
+  .is-woven &.is-dragged {
+    z-index: 2;
+    cursor: grabbing;
+  }
+
+  img {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    border: 2px solid $surface-color;
+    border-radius: $radius-pill;
+    background: $sunken-color;
+    object-fit: cover;
+  }
+
+  &:hover,
+  &:focus-visible {
+    z-index: 1;
+
+    img {
+      border-color: $accent-color;
+    }
+  }
+
+  &[data-name]:hover::after,
+  &[data-name]:focus-visible::after {
+    content: attr(data-name);
+    position: absolute;
+    bottom: calc(100% + #{$space-8});
+    left: 50%;
+    padding: $space-4 $space-8;
+    border: 1px solid $border-color;
+    border-radius: $radius-inner;
+    background: $surface-color;
+    box-shadow: $shadow-floating;
+    color: $text-color;
+    @include type-caption;
+    font-weight: $font-weight-semibold;
+    white-space: nowrap;
+    transform: translateX(-50%);
+  }
+}
+
+@include media-query($on-palm) {
+  .hero-network-face:not(.hero-network-dot) {
+    width: $height-input;
+    height: $height-input;
+  }
 }
 
 .home-research {
-  margin-top: 0.7rem;
+  margin-top: $space-32;
   scroll-margin-top: 1rem;
-}
-
-.home-themes-lead {
-  margin: 0 0 0.65rem;
-  color: $text-color;
-  font-size: 1rem;
-  line-height: 1.55;
 }
 
 .home-section-heading {
   display: flex;
-  gap: 0.8rem;
+  gap: $space-12;
   align-items: baseline;
   justify-content: space-between;
-  margin-bottom: 0.55rem;
+  margin-bottom: $space-16;
 
   h2 {
     flex: 0 0 auto;
     margin: 0;
-    padding: 0;
-    font-size: 1.15rem;
   }
 }
 
 .see-all {
   flex: 0 0 auto;
-  font-size: 0.9375rem;
-  font-weight: 600;
+  font-weight: $font-weight-semibold;
 }
 
+// Each card spans three shared rows (title, description, tags), so the parts
+// line up across a row however the text wraps. The tag rows are all the same
+// height, which keeps every card the same size when titles fit on one line
+// and descriptions on two.
 .theme-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-auto-rows: 1fr;
-  gap: 0;
-  padding: 1px 0 0 1px;
+  grid-auto-rows: auto auto 1fr;
+  gap: 0 $space-16;
+  margin-bottom: -$space-16; // cancels the last row's card margin
 }
 
+// Card tinted by its research area.
 .theme-card {
-  --theme: var(--color-secondary);
-  position: relative;
-  min-height: 110px;
-  margin: -1px 0 0 -1px;
-  padding: 0.95rem;
-  border: 1px solid color-mix(in srgb, var(--theme) 42%, var(--color-border));
-  border-radius: 0;
-  background: color-mix(in srgb, var(--theme) 16%, var(--color-elevated));
-  box-shadow: inset 0 3px 0 color-mix(in srgb, var(--theme) 78%, white);
+  --theme: var(--color-muted);
+  --theme-fill: var(--color-border);
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 3;
+  margin-bottom: $space-16;
+  padding: $space-16;
+  border: 1px solid color-mix(in srgb, var(--theme-fill) $tint-ring, $background-color);
+  border-radius: $radius-container;
+  background: color-mix(in srgb, var(--theme-fill) $tint-card, $background-color);
 
-  &:hover {
-    z-index: 1;
-    border-color: color-mix(in srgb, var(--theme) 58%, var(--color-border));
-    background: color-mix(in srgb, var(--theme) 22%, var(--color-elevated));
-  }
-
+  // Body SemiBold, not Subhead: the longest title fits on one line in a
+  // three-column card.
   h3 {
-    margin-bottom: 0.5rem;
+    @include type-body;
+    margin: 0 0 $space-4;
     color: var(--theme);
-    font-size: 1rem;
+    font-weight: $font-weight-bold;
   }
 
   p {
+    min-height: $space-48; // two lines
     margin-bottom: 0;
-    color: $text-color;
-    font-size: 0.9375rem;
-    line-height: 1.4;
-  }
-}
-
-.theme-card-placeholder {
-  --theme: var(--color-border);
-  background: var(--color-elevated);
-  border-color: var(--color-border);
-  box-shadow: none;
-
-  h3 {
-    font-weight: 600;
-  }
-
-  p {
-    color: var(--color-muted);
-  }
-
-  &:hover {
-    z-index: 0;
-    background: var(--color-elevated);
-    border-color: var(--color-border);
   }
 }
 
 .theme-projects {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem 0.5rem;
-  margin-top: 0.75rem;
+  gap: $space-8;
+  align-content: start;
+  margin-top: $space-12;
 
   a {
-    display: inline-block;
-    padding: 0.18rem 0.45rem;
-    border: 1px solid color-mix(in srgb, var(--theme) 32%, var(--color-border));
-    border-radius: 2px;
-    background: var(--color-elevated);
-    box-shadow: none;
-    color: var(--theme);
-    font-size: $min-font-size;
-    font-weight: 650;
-    letter-spacing: 0.01em;
-    line-height: 1.3;
-
-    &:hover {
-      border-color: color-mix(in srgb, var(--theme) 55%, var(--color-border));
-      background: var(--color-elevated);
-      color: var(--theme);
-      text-decoration: none;
-    }
+    @extend .theme-tag;
   }
 }
 
-[data-theme="dark"] {
-  .theme-card {
-    border-color: color-mix(in srgb, var(--theme) 40%, var(--color-background));
-    background: color-mix(in srgb, var(--theme) 18%, var(--color-background));
-    box-shadow: inset 0 3px 0 color-mix(in srgb, var(--theme) 70%, black);
+[data-theme="dark"] .theme-card {
+  border-color: color-mix(in srgb, var(--theme) $tint-ring, $surface-color);
+  background: color-mix(in srgb, var(--theme) $tint-card, $surface-color);
+}
 
-    &:hover {
-      border-color: color-mix(in srgb, var(--theme) 55%, var(--color-background));
-      background: color-mix(in srgb, var(--theme) 24%, var(--color-background));
-    }
-  }
-
-  .theme-projects a {
-    border-color: color-mix(in srgb, var(--theme) 38%, var(--color-background));
-    background: var(--color-elevated);
-
-    &:hover {
-      border-color: color-mix(in srgb, var(--theme) 58%, var(--color-background));
-      background: var(--color-elevated);
-      color: var(--theme);
-    }
-  }
-
-  .theme-card-placeholder {
-    background: var(--color-elevated);
-    border-color: var(--color-border);
-    box-shadow: none;
-
-    &:hover {
-      background: var(--color-elevated);
-      border-color: var(--color-border);
-    }
-  }
+// The empty filler card from the data takes no space.
+.theme-card-placeholder {
+  display: none;
 }
 
 .home-latest-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1rem;
-  margin-top: 2.4rem;
+  gap: $space-16;
+  margin-top: $space-48;
 
   > section {
     min-width: 0;
-    padding: 1rem;
+    padding: $space-24;
     border: 1px solid $border-color;
-    border-radius: 10px;
-    background: var(--color-elevated);
+    border-radius: $radius-container;
+    background: $surface-color;
   }
 }
 
@@ -198,7 +247,7 @@
 
 .home-publication {
   display: block;
-  padding: 0.7rem 0;
+  padding: $space-12 0;
   border-bottom: 1px solid $border-color;
   color: $text-color;
 
@@ -208,17 +257,13 @@
   }
 
   strong {
-    color: var(--color-heading);
-    font-size: 0.975rem;
-    font-weight: 600;
-    line-height: 1.35;
+    font-weight: $font-weight-bold;
     overflow-wrap: anywhere;
   }
 
   small {
-    margin-top: 0.18rem;
-    color: $grey-color;
-    font-size: $min-font-size;
+    color: $muted-color;
+    @include type-caption;
   }
 
   &:hover {
@@ -226,37 +271,34 @@
   }
 
   &:hover strong {
-    color: $link-color;
+    color: $action-color;
   }
 }
 
 .home-empty {
-  margin: 0.5rem 0 0;
-  color: $grey-color;
-  font-size: 0.9375rem;
+  margin: $space-8 0 0;
+  color: $muted-color;
 }
 
 .news-month {
   display: grid;
   grid-template-columns: 72px minmax(0, 1fr);
-  column-gap: 0.55rem;
+  column-gap: $space-8;
   align-items: start;
-  padding: 0.7rem 0 0.35rem;
+  padding: $space-12 0 $space-4;
   border-top: 1px solid $border-color;
 
   &:first-child {
     border-top: none;
-    padding-top: 0.15rem;
+    padding-top: $space-4;
   }
 }
 
 .news-month-label {
-  color: $grey-color;
-  font-size: $min-font-size;
-  font-weight: 650;
-  text-transform: uppercase;
-  line-height: 1.45;
-  padding-top: 0.35rem;
+  padding-top: $space-4;
+  color: $muted-color;
+  @include type-caption;
+  font-weight: $font-weight-semibold;
 }
 
 .news-month-items {
@@ -264,12 +306,12 @@
 }
 
 .news-item {
-  padding: 0.4rem 0;
-  border-top: 1px solid color-mix(in srgb, $border-color 70%, transparent);
+  padding: $space-8 0;
+  border-top: 1px solid $border-color;
 
   &:first-child {
     border-top: none;
-    padding-top: 0.2rem;
+    padding-top: $space-4;
   }
 
   .news-body {
@@ -278,20 +320,17 @@
 
   .news-copy {
     margin: 0;
-    color: $text-color;
-    font-size: 0.9375rem;
-    line-height: 1.45;
   }
 
   .news-inline-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.3rem 0.65rem;
-    margin-top: 0.35rem;
+    gap: $space-4 $space-12;
+    margin-top: $space-4;
 
     a {
-      font-size: $min-font-size;
-      font-weight: 600;
+      @include type-caption;
+      font-weight: $font-weight-semibold;
       overflow-wrap: anywhere;
     }
   }
@@ -313,13 +352,17 @@
     grid-template-columns: 1fr;
   }
 
-  .theme-card {
-    min-height: auto;
+  // One column: nothing to line up, so each card is as tall as its content.
+  .theme-grid {
+    grid-auto-rows: auto;
+  }
+
+  .theme-card p {
+    min-height: 0;
   }
 
   .news-month {
     grid-template-columns: 1fr;
-    row-gap: 0.2rem;
+    row-gap: $space-4;
   }
-
 }

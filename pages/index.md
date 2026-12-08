@@ -11,17 +11,18 @@ permalink: /
 
 <h1 class="visually-hidden">DataVisards</h1>
 
-<div class="home-intro">
-  <p class="home-copy">
-    <span class="home-greeting">Hi there! <span aria-hidden="true">👋</span></span>
+<header class="home-hero">
+  <p class="home-hero-copy">
+    <strong>Hi there!</strong> <span aria-hidden="true">👋</span>
     We are <strong>DataVisards</strong>, a young research lab at
     <a href="{{ lab.links.institution }}">HKUST</a>, directed by
-    <a href="{{ lab.faculty_pi.url }}">Dr. Arpit Narechania</a>.
-    We design and evaluate tools that help people collaborate with one another and with AI on data-driven analysis and decision-making, across domains. Here's our research footprint:
+    <a href="{{ lab.faculty_pi.url }}">Dr.&nbsp;Arpit&nbsp;Narechania</a>.
+    We design and evaluate tools that help people collaborate with one another and with AI on data&#8209;driven analysis and decision&#8209;making, across domains. Here's our research footprint:
   </p>
-</div>
+  {% include hero-network.html people=site.data.people.core first=lab.faculty_pi.name %}
+</header>
 
-<section class="home-research" id="research">
+<section class="home-research" id="research" aria-label="Research areas">
   <div class="theme-grid">
     {% for theme in site.data.research %}
     <article class="theme-card{% if theme.color %} theme-{{ theme.color }}{% endif %}{% if theme.placeholder %} theme-card-placeholder{% endif %}"{% if theme.placeholder %} aria-hidden="true"{% endif %}>

@@ -39,12 +39,12 @@ Add under the matching course in `coursework_columns`. A project may have `label
 
 ## Research (`research.yml`)
 
-Homepage theme cards. `title` is the publication `tags` value. `color`: violet, orange, blue, slate, pink, teal, gold, grey. `url` is the publication permalink.
+Homepage theme cards. `title` is the publication `tags` value. `color` is one of the logo guide's category colours (see `_sass/_themes.scss`): the logo hues `blue` (design, interfaces), `red` (data), `green` (people), `orange` (compute, engineering) and `amber` (interaction), then the supporting colours `purple`, `coffee` and `asphalt` (in that order), and `silver` for "other". Use each once, in that order for up to eight areas. `url` is the publication permalink.
 
 ```yaml
 - title: Theme Title
   description: One sentence.
-  color: violet
+  color: blue
   projects:
     - label: Short name
       url: /projects/2026-paper-name/

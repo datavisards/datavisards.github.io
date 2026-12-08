@@ -13,7 +13,7 @@ lang: en
 
 twitter:
   username: DataVisards
-  card: summary
+  card: summary_large_image
 
 logo: /assets/images/logos/wordmark.svg
 
@@ -30,6 +30,10 @@ collections:
     permalink: /projects/:name/
 
 defaults:
+  - scope:
+      path: ""
+    values:
+      image: /assets/images/logos/social-card.png
   - scope:
       path: ""
       type: publications

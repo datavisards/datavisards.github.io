@@ -1,39 +1,31 @@
 :root {
   color-scheme: light;
-  --color-background: #f5f6f7;
-  --color-surface: #eceef0;
-  --color-elevated: #ffffff;
-  --color-text: #2a2f33;
-  --color-heading: #15191c;
-  --color-muted: #6b737a;
-  --color-border: #d5dbe0;
-  --color-primary: #1f4550;
-  --color-on-primary: #ffffff;
-  --color-secondary: #3a6a60;
-  --color-accent: #c04a36;
-  --color-accent-soft: #f1ddd8;
-  --color-link: #1f5f78;
-  --color-recognition: #8a6518;
-  --shadow-card: 0 8px 22px rgba(28, 36, 42, 0.08);
+
+  --color-background: #ffffff;
+  --color-surface: #f7f8fa;
+  --color-sunken: #eef1f4;
+  --color-border: #dde2e7;
+  --color-text: #{$brand-ink};
+  --color-muted: #5f6770;
+  --color-action: #1a6496; // Belize Hole, darkened to pass AA as text
+  --color-accent: #{$brand-blue};
+  --color-on-action: #ffffff;
+  --shadow-floating: 0 10px 28px -12px rgba(17, 30, 45, 0.22);
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --color-background: #0a0c0e;
-  --color-surface: #13171a;
-  --color-elevated: #1c2227;
-  --color-text: #dce3e8;
-  --color-heading: #f3f7f9;
-  --color-muted: #97a2aa;
-  --color-border: #2e363d;
-  --color-primary: #95c0c8;
-  --color-on-primary: #0a0c0e;
-  --color-secondary: #8fb8ad;
-  --color-accent: #e07a64;
-  --color-accent-soft: #3d2824;
-  --color-link: #8fc0d4;
-  --color-recognition: #e0b45f;
-  --shadow-card: 0 10px 25px rgba(0, 0, 0, 0.3);
+
+  --color-background: #121417;
+  --color-surface: #1e2226;
+  --color-sunken: #181b1f;
+  --color-border: #2f363d;
+  --color-text: #ffffff;
+  --color-muted: #9aa3ad;
+  --color-action: #6db3e3; // Belize Hole, lightened
+  --color-accent: #6db3e3;
+  --color-on-action: #{$brand-ink};
+  --shadow-floating: 0 12px 30px -12px rgba(0, 0, 0, 0.6);
 }
 
 html, body {
@@ -49,9 +41,7 @@ html {
 }
 
 body {
-  font-family: $base-font-family;
-  font-size: 1rem;
-  line-height: $base-line-height;
+  @include type-body;
   color: $text-color;
   background-color: $background-color;
   margin: 0;
@@ -62,21 +52,19 @@ body {
 }
 
 h1, h2, h3, h4, p, ul, ol, figure {
-  margin: 0 0 ($spacing-unit / 2);
+  margin: 0 0 $space-16;
 }
 
 h1, h2, h3, h4 {
-  color: var(--color-heading);
-  line-height: 1.25;
+  color: $text-color;
 }
 
-h1 { font-size: clamp(1.75rem, 4vw, 2.25rem); letter-spacing: -0.03em; }
+h1 { @include type-title; }
 h2 {
-  font-size: 1.25rem;
-  margin-top: $spacing-unit;
-  padding-bottom: 0.25rem;
-  border-bottom: 0;
+  @include type-headline;
+  margin-top: $space-32;
 }
+h3, h4 { @include type-subhead; }
 
 img {
   max-width: 100%;
@@ -85,8 +73,10 @@ img {
 }
 
 a {
-  color: $link-color;
+  color: $action-color;
   text-decoration: none;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
 
   &:hover {
     text-decoration: underline;
@@ -94,11 +84,11 @@ a {
 }
 
 ul {
-  margin-left: $spacing-unit;
+  margin-left: $space-32;
 }
 
 strong, b {
-  font-weight: 600;
+  font-weight: $font-weight-semibold;
 }
 
 button, input, select {
@@ -129,19 +119,19 @@ button {
   border: 0 !important;
 }
 
+// Page intros.
 .lead {
-  max-width: none;
+  max-width: 46rem;
   width: 100%;
   margin-top: 0;
-  margin-bottom: 1.25rem;
-  font-size: 1rem;
-  line-height: 1.55;
+  margin-bottom: $space-24;
   color: $text-color;
+  @include type-body;
 }
 
 .section-heading-row {
   display: flex;
-  gap: 1rem;
+  gap: $space-16;
   align-items: baseline;
   justify-content: space-between;
 
@@ -154,11 +144,11 @@ button {
 @include media-query($on-palm) {
   ul,
   ol {
-    margin-left: 1.25rem;
+    margin-left: $space-24;
   }
 
   .section-heading-row {
     flex-wrap: wrap;
-    gap: 0.5rem;
+    gap: $space-8;
   }
 }

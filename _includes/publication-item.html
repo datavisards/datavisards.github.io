@@ -29,7 +29,7 @@
   <div class="pub-content">
     {% if pub.type or pub.tags %}
     <div class="pub-tags">
-      {% if pub.type %}<span class="pub-type">{{ pub.type }}</span>{% endif %}
+      {% if pub.type %}<span class="theme-tag">{{ pub.type }}</span>{% endif %}
       {% for tag in pub.tags %}{% include theme-tag.html tag=tag %}{% endfor %}
     </div>
     {% endif %}

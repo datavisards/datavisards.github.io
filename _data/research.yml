@@ -1,6 +1,6 @@
 - title: Human-Agent Interaction & Collaboration
-  description: Tools and studies about how humans and AI agents interact and collaborate with each other.
-  color: violet
+  description: Tools and studies about how humans and AI agents interact and collaborate.
+  color: green
   projects:
     - label: FYI
       url: /projects/2027-paper-fyi/
@@ -13,7 +13,7 @@
 
 - title: Guidance & Analytic Provenance
   description: Designing, developing, and democratizing guidance based on users' analytic behavior.
-  color: orange
+  color: amber
   projects:
     - label: SuperProvenanceWidgets
       url: /projects/2026-paper-super-provenance-widgets/
@@ -49,7 +49,7 @@
 
 - title: Cartography & GIS
   description: Geospatial visualization tools and studies about how people create and use maps.
-  color: slate
+  color: purple
   projects:
     - label: Cartographers in Cubicles
       url: /projects/2025-paper-cartographers-in-cubicles/
@@ -60,14 +60,14 @@
 
 - title: Sports Analytics & Visualizations
   description: Visual analytics tools for enhancing athletic performance and coaching workflows.
-  color: pink
+  color: asphalt
   projects:
     - label: PoseForge
       url: /projects/2027-paper-poseforge/
 
 - title: Database Systems
   description: Tools for designing, navigating, and monitoring large data systems.
-  color: teal
+  color: red
   projects:
     - label: DataCockpit
       url: /projects/2023-paper-datacockpit/
@@ -78,7 +78,7 @@
 
 - title: Citations & Literature Review
   description: Tools and studies about how people and AIs discover, review, and cite scholarly work.
-  color: gold
+  color: coffee
   projects:
     - label: GenAI References
       url: /projects/2026-paper-analyzing-genai-references/
@@ -91,7 +91,7 @@
 
 - title: Automotive Engineering
   description: Visual analytics tools for improving automotive systems engineering processes.
-  color: grey
+  color: orange
   projects:
     - label: SafetyLens
       url: /projects/2021-paper-safetylens/

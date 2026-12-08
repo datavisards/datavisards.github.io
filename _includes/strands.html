@@ -1,0 +1,11 @@
+{%- comment -%}
+  Four-strand divider echoing the hat's brim: blue (design), red (data),
+  green (people) and orange (compute). Decorative only.
+  Usage: {% include strands.html class="extra-class" %}
+{%- endcomment -%}
+<svg class="strands{% if include.class %} {{ include.class }}{% endif %}" viewBox="0 0 1200 28" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+  <path class="strand strand-orange" d="M0 21C190 27 330 5 560 12S960 27 1200 17"/>
+  <path class="strand strand-red" d="M0 9C210 3 360 25 600 19S990 4 1200 12"/>
+  <path class="strand strand-green" d="M0 15C170 25 390 3 640 9S1010 24 1200 6"/>
+  <path class="strand strand-blue" d="M0 4C250 6 420 22 700 15S1040 9 1200 23"/>
+</svg>
