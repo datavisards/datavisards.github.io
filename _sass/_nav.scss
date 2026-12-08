@@ -293,8 +293,13 @@ $swoosh: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewB
     fill: currentColor;
   }
 
-  .youtube-play { fill: $surface-color; }
+  .youtube-mark { fill: #ff0033; }
+  .youtube-play { fill: #fff; }
 }
+
+.footer-social-icon-linkedin { color: #0a66c2; }
+.footer-social-icon-twitter { color: #1d9bf0; }
+.footer-social-icon-bluesky { color: #1687ff; }
 
 // Lab mark and HKUST sit side by side with clear space between them, so
 // neither reads as part of the other.
