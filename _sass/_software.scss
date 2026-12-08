@@ -61,6 +61,8 @@
 .software-copy {
   flex: 1 1 auto;
   margin: 0 0 $space-12;
+  color: $muted-color;
+  @include type-caption;
 }
 
 .software-actions {
