@@ -405,6 +405,12 @@ section > h2 {
     @include type-body;
     font-weight: $font-weight-bold;
   }
+
+  // The label and its Copy button share a centre line, clear of the block.
+  .section-heading-row {
+    align-items: center;
+    margin-bottom: $space-8;
+  }
 }
 
 
