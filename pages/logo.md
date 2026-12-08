@@ -3,12 +3,12 @@ layout: page
 title: Logo
 permalink: /logo/
 class: logo
-description: The Data Visards logo, its short name, and what each part stands for.
+description: The DataVisards logo, its short name, and what each part stands for.
 hint: Hover a part of either logo, or the description below, to highlight it.
 parts:
   - id: word
-    label: Data Visards
-    html: Our full name is Data Visards (“Visards” for short, once we have been introduced). “Vis” as in visualization, plus “wizards”. The letters can stand for many things, or for nothing at all. Here are a few we like.
+    label: DataVisards
+    html: Our full name is DataVisards (“Visards” for short, once we have been introduced). “Vis” as in visualization, plus “wizards”. The letters can stand for many things, or for nothing at all. Here are a few we like.
     acronyms:
       - <b>Vis</b>ualization & <b>A</b>I <b>R</b>esearch & <b>D</b>evelopment
       - <b>Vis</b>ual <b>A</b>nalytics for <b>R</b>easoning with <b>D</b>ata
@@ -34,7 +34,7 @@ parts:
       <p class="logo-tile-name">Mark</p>
       <figure class="logo-tile logo-tile--icon" data-part="logo">
         <div class="logo-figure" data-logo-mark="{{ '/assets/images/logos/logo.html' | relative_url }}">
-          <img src="{{ '/assets/images/logos/logo.svg' | relative_url }}" alt="Data Visards mark">
+          <img src="{{ '/assets/images/logos/logo.svg' | relative_url }}" alt="DataVisards mark">
         </div>
       </figure>
     </div>

@@ -1,6 +1,6 @@
-# Data Visards
+# DataVisards
 
-Website for the Data Visards lab at HKUST: [datavisards.com](https://datavisards.com).
+Website for the DataVisards lab at HKUST: [datavisards.com](https://datavisards.com).
 
 ## Develop
 

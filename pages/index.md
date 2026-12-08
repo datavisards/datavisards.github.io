@@ -9,12 +9,12 @@ permalink: /
 {% assign recent_years = site.publications | group_by: 'year' | sort: 'name' | reverse %}
 {% assign recent_news = site.data.news | sort: 'date' | reverse %}
 
-<h1 class="visually-hidden">Data Visards</h1>
+<h1 class="visually-hidden">DataVisards</h1>
 
 <header class="home-hero">
   <p class="home-hero-copy">
     <strong>Hi there!</strong> <span aria-hidden="true">👋</span>
-    We are <strong>Data Visards</strong>, a young research lab at
+    We are <strong>DataVisards</strong>, a young research lab at
     <a href="{{ lab.links.institution }}">HKUST</a>, directed by
     <a href="{{ lab.faculty_pi.url }}">Dr.&nbsp;Arpit&nbsp;Narechania</a>.
     We design and evaluate tools that help people collaborate with one another and with AI on data&#8209;driven analysis and decision&#8209;making, across domains. Here's our research footprint:
