@@ -1,8 +1,8 @@
 {% assign links = include.links %}
 {% if links.twitter or links.linkedin or links.bluesky %}
 <details class="link-menu">
-  <summary class="{% if include.plain %}pub-link{% else %}icon-button{% endif %}">
-    {% unless include.plain %}{% include icon.html name='social' %}{% endunless %}<span>{% if include.plain %}Social{% else %}Social Media{% endif %}</span>
+  <summary class="icon-button">
+    {% include icon.html name='social' %}<span>Social Media</span>
   </summary>
   <div class="link-menu-panel">
     {% assign social_keys = "twitter|linkedin|bluesky" | split: "|" %}

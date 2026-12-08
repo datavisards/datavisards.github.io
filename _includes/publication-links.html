@@ -1,8 +1,5 @@
 {% assign only_keys = include.only | default: "" | split: "," %}
 {% assign except_keys = include.except | default: "" | split: "," %}
-{% comment %} plain=true renders text links (for lists) instead of buttons. {% endcomment %}
-{% assign link_class = 'icon-button' %}
-{% if include.plain %}{% assign link_class = 'pub-link' %}{% endif %}
 {% for link in include.links %}
   {% assign link_name = link[0] %}
   {% assign show_link = true %}
@@ -27,13 +24,13 @@
     {% assign link_is_local = false %}
     {% assign link_scheme = item.url | slice: 0, 4 %}
     {% if link_scheme != 'http' %}{% assign link_is_local = true %}{% endif %}
-  <a class="{{ link_class }}" href="{% if link_is_local %}{{ item.url | relative_url }}{% else %}{{ item.url }}{% endif %}" target="_blank" rel="noopener">
-    {% unless include.plain %}{% include icon.html name=link_name %}{% endunless %}<span>{{ link_label }}</span>
+  <a class="icon-button" href="{% if link_is_local %}{{ item.url | relative_url }}{% else %}{{ item.url }}{% endif %}" target="_blank" rel="noopener">
+    {% include icon.html name=link_name %}<span>{{ link_label }}</span>
   </a>
   {% else %}
   <details class="link-menu">
-    <summary class="{{ link_class }}">
-      {% unless include.plain %}{% include icon.html name=link_name %}{% endunless %}<span>{{ link_label }}</span>
+    <summary class="icon-button">
+      {% include icon.html name=link_name %}<span>{{ link_label }}</span>
     </summary>
     <div class="link-menu-panel">
       {% for item in link_items %}

@@ -1,8 +1,8 @@
 {% assign work = include.work %}
 {% if work.citation_bibtex or work.citation_apa %}
 <details class="link-menu">
-  <summary class="{% if include.plain %}pub-link{% else %}icon-button{% endif %}">
-    {% unless include.plain %}{% include icon.html name='copy' %}{% endunless %}<span>{% if include.plain %}Cite{% else %}Citation{% endif %}</span>
+  <summary class="icon-button">
+    {% include icon.html name='copy' %}<span>Citation</span>
   </summary>
   <div class="link-menu-panel">
     {% if work.citation_bibtex %}

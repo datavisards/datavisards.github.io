@@ -58,18 +58,18 @@ $font-weight-semibold: 600;
   line-height: (36 / 28);
 }
 
-@mixin type-item-title { // publication titles in a list
-  font-family: $heading-font-family;
-  font-size: 1.5rem; // 24px
-  font-weight: $font-weight-semibold;
-  line-height: (32 / 24);
-}
-
 @mixin type-subhead { // card titles; the smallest Quicksand
   font-family: $heading-font-family;
   font-size: 1.25rem; // 20px
   font-weight: $font-weight-semibold;
   line-height: 1.4; // 28px
+}
+
+@mixin type-item-title { // publication titles in a list; the largest Inter
+  font-family: $base-font-family;
+  font-size: 1.125rem; // 18px
+  font-weight: $font-weight-semibold;
+  line-height: (24 / 18);
 }
 
 @mixin type-body { // all running text
@@ -112,7 +112,6 @@ $height-input: 40px; // search field, icon-only buttons
 $button-padding: 14px;
 $button-gap: 6px;
 $icon-size: 14px;
-$thumb-width: 240px; // publication thumbnails, always 16:9
 
 // Page layout. Below $on-laptop the nav collapses and grids go from three
 // columns to two; below $on-palm everything is one column.

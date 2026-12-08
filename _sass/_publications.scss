@@ -1,8 +1,8 @@
-// A publication in a list: a row, not a card. The title is the only large
-// element; one footer holds the area tags and plain text links.
+// A publication in a list: tags, the title, one line of authors and venue,
+// then a row of buttons.
 .publication-card {
   display: grid;
-  grid-template-columns: $thumb-width minmax(0, 1fr);
+  grid-template-columns: minmax(14rem, 34%) minmax(0, 1fr);
   gap: $space-24;
   padding: $space-24 0;
   border-top: 1px solid $border-color;
@@ -28,12 +28,6 @@
   }
 }
 
-.pub-venue {
-  margin: 0 0 $space-4;
-  color: $muted-color;
-  @include type-overline;
-}
-
 .pub-title {
   margin: 0 0 $space-4;
   @include type-item-title;
@@ -49,14 +43,19 @@
   }
 }
 
-.pub-authors {
+.pub-meta {
   margin: 0;
   color: $muted-color;
+  @include type-caption;
 }
 
 .lab-author {
   color: $text-color;
   font-weight: $font-weight-semibold;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, $accent-color 55%, transparent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 2px;
 }
 
 .contribution-note {
@@ -77,42 +76,18 @@
   }
 }
 
-.pub-footer {
-  display: flex;
-  flex-wrap: wrap;
-  gap: $space-8 $space-16;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: $space-24;
-}
-
 .pub-tags {
   display: flex;
   flex-wrap: wrap;
   gap: $space-8;
+  margin-bottom: $space-8;
 }
 
 .pub-actions {
   display: flex;
   flex-wrap: wrap;
   gap: $space-8;
-}
-
-// In a list the actions are plain text links, not buttons.
-.pub-footer .pub-actions {
-  gap: $space-4 $space-16;
-  align-items: center;
-
-  .link-menu-panel {
-    right: 0;
-    left: auto;
-  }
-}
-
-.pub-link {
-  color: $action-color;
-  @include type-caption;
-  font-weight: $font-weight-semibold;
+  margin-top: $space-12;
 }
 
 // Button: secondary by default; .icon-button-primary for the one main
@@ -187,15 +162,6 @@
       border-right: 3.5px solid transparent;
       border-left: 3.5px solid transparent;
       content: "";
-    }
-  }
-
-  summary.pub-link {
-    display: inline-flex;
-    align-items: center;
-
-    &:hover {
-      text-decoration: underline;
     }
   }
 
