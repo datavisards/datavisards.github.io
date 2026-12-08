@@ -10,6 +10,6 @@ document.documentElement.classList.add("js-nav");
     storedTheme = null;
   }
   if (storedTheme !== "light" && storedTheme !== "dark") storedTheme = null;
-  var preferredTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.dataset.theme = storedTheme || preferredTheme;
+  // Dark unless the visitor has chosen light with the toggle.
+  document.documentElement.dataset.theme = storedTheme || "dark";
 }());

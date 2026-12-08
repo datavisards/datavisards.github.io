@@ -76,17 +76,6 @@
   }
 
   function initThemeToggle(button) {
-    var preference = window.matchMedia("(prefers-color-scheme: dark)");
-
-    function hasStoredPreference() {
-      try {
-        var stored = localStorage.getItem("datavisards-theme");
-        return stored === "light" || stored === "dark";
-      } catch (error) {
-        return false;
-      }
-    }
-
     function updateLabel() {
       var isDark = document.documentElement.dataset.theme === "dark";
       var nextTheme = isDark ? "light" : "dark";
@@ -104,15 +93,6 @@
       }
       updateLabel();
     });
-
-    function syncSystemTheme(event) {
-      if (hasStoredPreference()) return;
-      document.documentElement.dataset.theme = event.matches ? "dark" : "light";
-      updateLabel();
-    }
-
-    if (preference.addEventListener) preference.addEventListener("change", syncSystemTheme);
-    else preference.addListener(syncSystemTheme);
 
     updateLabel();
   }
