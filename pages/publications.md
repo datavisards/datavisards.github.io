@@ -37,10 +37,14 @@ permalink: /publications/
 <section class="publication-year" data-filter-group>
 <h2>{{ year }}</h2>
 
-{% assign year_pubs = site.publications | where: 'year', year | sort: 'title' %}
-{% assign year_pubs = year_pubs | sort: 'month' | reverse %}
-{% for pub in year_pubs %}
+{% comment %} Newest month first; within a month, by title in reverse. Sorting month by month keeps ties in the same order on every build machine. {% endcomment %}
+{% assign year_pubs = site.publications | where: 'year', year %}
+{% assign months = year_pubs | map: 'month' | uniq | sort | reverse %}
+{% for month in months %}
+{% assign month_pubs = year_pubs | where: 'month', month | sort: 'title' | reverse %}
+{% for pub in month_pubs %}
 {% include publication-item.html pub=pub %}
+{% endfor %}
 {% endfor %}
 
 </section>
