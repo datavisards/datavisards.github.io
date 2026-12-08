@@ -523,15 +523,14 @@
       });
     });
   });
-  // Hero network: the hub's face on the left, a spark for AI on the right and
-  // everyone else scattered in between, reshuffled on every visit. Everything
-  // drifts a little, can be dragged, and springs back when let go.
+  // Hero network: the first person in the centre and everyone else scattered
+  // on both sides, reshuffled on every visit. Everything drifts a little, can be dragged, and springs
+  // back when let go.
   document.querySelectorAll("[data-hero-network]").forEach(function (stage) {
     var svg = stage.querySelector("svg");
-    var hubFace = stage.querySelector(".is-hub");
-    var aiFace = stage.querySelector(".hero-network-ai");
-    var faces = Array.prototype.slice.call(stage.querySelectorAll("a.hero-network-face:not(.is-hub)"));
-    if (!svg || !hubFace || !aiFace || !faces.length) return;
+    var firstFace = stage.querySelector(".is-first");
+    var faces = Array.prototype.slice.call(stage.querySelectorAll("a.hero-network-face:not(.is-first)"));
+    if (!svg || !firstFace || !faces.length) return;
 
     var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var colours = ["blue", "green", "orange", "red"];
@@ -557,7 +556,7 @@
 
     // Scattering: of a few random spots, a node takes the one with the most
     // room between it and everything placed before it. Spots stay inside a
-    // lens that is tallest in the middle and closes towards the hub and AI.
+    // lens that is tallest in the middle and closes towards the two ends.
     function scatter(face, left, right) {
       var node = addNode(face, 0, 0), widest = -Infinity;
       var edge = node.radius / height;
@@ -592,37 +591,35 @@
       links.push({ from: from, to: to, path: path, flows: !!colour, pull: colour ? 0.02 : 0.005, bend: random(-0.15, 0.15) });
     }
 
-    var hub = addNode(hubFace, 0, 0.5);
-    var ai = addNode(aiFace, 1, 0.5);
-    hub.across = hub.radius / width;
-    ai.across = 1 - ai.radius / width;
+    function addDot(size) {
+      var dotFace = document.createElement("span");
+      dotFace.className = "hero-network-face hero-network-dot";
+      dotFace.setAttribute("aria-hidden", "true");
+      dotFace.style.width = dotFace.style.height = size + "px";
+      stage.appendChild(dotFace);
+      return dotFace;
+    }
 
-    // A coloured thread runs from the hub through each member to AI, and each
+    var start = addNode(firstFace, 0.5, 0.5);
+
+    // A coloured thread runs from the first person to each member, and each
     // member is tied to the nearest one placed before it.
     var members = [];
     faces.forEach(function (face, index) {
-      var member = scatter(face, 0.16, 0.84);
+      var member = scatter(face, 0.05, 0.95);
       var colour = colours[index % colours.length];
-      tie(hub, member, colour);
-      tie(member, ai, colour);
+      tie(start, member, colour);
       if (members.length) tie(member, nearest(member, members));
       members.push(member);
     });
 
     // A handful of dots of different sizes stand for everyone else. Each
-    // hangs off the nearest member or dot; a few also reach the hub or AI.
+    // hangs off the nearest member or dot; a few also reach the first person.
     var branches = members.slice();
     for (var count = Math.round(random(12, 18)); count > 0; count -= 1) {
-      var dotFace = document.createElement("span");
-      dotFace.className = "hero-network-face hero-network-dot";
-      dotFace.setAttribute("aria-hidden", "true");
-      dotFace.style.width = dotFace.style.height = Math.round(random(8, 14)) + "px";
-      stage.appendChild(dotFace);
-
-      var dot = scatter(dotFace, 0.06, 0.94);
+      var dot = scatter(addDot(Math.round(random(8, 14))), 0.03, 0.97);
       tie(nearest(dot, branches), dot);
-      if (Math.random() < 0.25) tie(hub, dot);
-      if (Math.random() < 0.25) tie(dot, ai);
+      if (Math.random() < 0.25) tie(start, dot);
       branches.push(dot);
     }
 

@@ -82,8 +82,8 @@
   }
 }
 
-// The threads between the others are quiet; the ones from the hub carry the
-// colour.
+// The threads between neighbours are quiet; the ones that cross the whole
+// network carry the colour.
 .hero-network-thread {
   fill: none;
   stroke: $border-color;
@@ -106,28 +106,6 @@
     user-select: none;
   }
 
-  // AI is a pale yellow circle holding two sparks, not a person. It only
-  // appears in the network.
-  &.hero-network-ai {
-    display: none;
-    box-sizing: border-box;
-    padding: $space-8;
-    border: 2px solid $brand-yellow;
-    border-radius: $radius-pill;
-    background: color-mix(in srgb, $brand-yellow $tint-tag, $background-color);
-
-    svg {
-      display: block;
-      width: 100%;
-      height: 100%;
-      fill: $brand-yellow;
-    }
-  }
-
-  .is-woven &.hero-network-ai {
-    display: block;
-  }
-
   // Small anonymous dots stand for everyone else; site.js adds them.
   &.hero-network-dot {
     width: $space-12;
@@ -136,12 +114,6 @@
     border-radius: $radius-pill;
     background: $border-color;
     box-sizing: border-box;
-  }
-
-  // The hub is a little larger.
-  .is-woven &.is-hub {
-    width: $space-48 + $space-16;
-    height: $space-48 + $space-16;
   }
 
   .is-woven &.is-dragged {
@@ -192,11 +164,6 @@
   .hero-network-face:not(.hero-network-dot) {
     width: $height-input;
     height: $height-input;
-  }
-
-  .hero-network-face.is-hub:not(.hero-network-dot) {
-    width: $space-48;
-    height: $space-48;
   }
 }
 
