@@ -6,8 +6,12 @@
   margin-top: $space-4;
 }
 
+// A level heading is a label over its list, ruled off, not a section title.
 .course-column > h2 {
   margin: 0 0 $space-12;
+  padding-bottom: $space-8;
+  border-bottom: 1px solid $border-color;
+  @include type-subhead;
 }
 
 .course-list {
@@ -30,6 +34,11 @@
   align-items: baseline;
   margin: 0 0 $space-12;
   padding: 0;
+}
+
+// The code carries the weight; the title reads beside it.
+.course-title {
+  font-weight: $font-weight-regular;
 }
 
 .course-note {
@@ -57,6 +66,7 @@
 }
 
 .course-status {
+  color: $action-color;
   @include type-caption;
   font-weight: $font-weight-semibold;
 }
