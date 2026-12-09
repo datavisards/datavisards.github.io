@@ -1,4 +1,9 @@
 # Newest first. Categories: Milestones | Conference | Publications | Talks | Awards
+- date: 2026-12-09
+  title: New article in IEEE CG&A about a contract for AI-enabled guidance in visual analytics.
+  categories: [Publications]
+  links:
+    - { label: Guidance Contract, url: /projects/2026-paper-guidance-contract/ }
 - date: 2026-12-08
   title: We now have a new logo for our lab!
   categories: [Milestones]
