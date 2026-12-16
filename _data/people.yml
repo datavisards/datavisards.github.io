@@ -60,6 +60,7 @@ intern_groups:
   - program: UG Intern
     students:
       - { name: Tong Yiyao, affiliation: HKUST, period: Summer 2026 }
+      - { name: Mayukh Mahanta, affiliation: IIT Delhi, period: Fall 2026 }
   - program: SRP
     students:
       - { name: Olivia Howe, affiliation: U. Washington, period: Summer 2026 }
