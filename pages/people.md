@@ -27,7 +27,7 @@ permalink: /people/
 </section>
 
 <section class="people-section">
-<h2>Visiting research interns</h2>
+<h2>Research interns</h2>
 <div class="intern-grid">
 {% for group in site.data.people.intern_groups %}
   <article class="collaborator-group">
