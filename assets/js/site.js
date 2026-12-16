@@ -582,6 +582,14 @@
 
     var start = addNode(firstFace, 0.5, 0.5);
 
+    // Whoever is placed first lands at the far ends, so vary the order.
+    for (var i = faces.length - 1; i > 0; i -= 1) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var swap = faces[i];
+      faces[i] = faces[j];
+      faces[j] = swap;
+    }
+
     // A coloured thread runs from the first person to each member, and each
     // member is tied to the nearest one placed before it.
     var members = [];
