@@ -2,7 +2,6 @@
   "use strict";
 
   function titleCase(value) {
-    if (value === "awards") return "Awards & Recognitions";
     return value
       .replace(/\b\w/g, function (letter) { return letter.toUpperCase(); })
       .replace(/\b(Ieee|Acm|Chi|Vis|Tvcg|Vgtc|Ai|Nlp|Gis|Ui|Hci|Lbw|Iui|Cridc|Cscw|Pacm|Cagis|Arxiv|Doi|Osf|IiP|Iip)\b/gi, function (term) {

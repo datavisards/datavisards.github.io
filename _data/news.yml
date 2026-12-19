@@ -1,4 +1,12 @@
-# Newest first. Categories: Milestones | Conference | Publications | Talks | Awards
+# Newest first. Categories: Milestones | Conference | Publications | Talks | Recognitions
+- date: 2026-12-14
+  title: Exploropleth is featured on the cover of the 2026 issue of the leading cartography journal CaGIS, and it is Chapter 5.12 in the popular 2026 edition of Thematic Cartography and Geovisualization.
+  categories: [Publications, Recognitions]
+  links:
+    - { label: Journal cover, url: https://www.tandfonline.com/toc/tcag20/current }
+    - { label: X post, url: https://x.com/cartographyGIS/status/2132490969090273561 }
+    - { label: Textbook chapter, url: https://www.routledge.com/Thematic-Cartography-and-Geovisualization/Slocum-McMaster-Kessler-Howard/p/book/9781041033752 }
+    - { label: Exploropleth, url: /projects/2025-paper-exploropleth/ }
 - date: 2026-12-14
   title: Jieliang passed his PhD qualifying exam. Congrats Jieliang!
   categories: [Milestones]
@@ -37,7 +45,7 @@
   categories: [Milestones]
 - date: 2026-07-31
   title: Xiaoyu named a Tang Scholar through the Xiaoou Tang Scholarship 2026–27. Congrats Xiaoyu!
-  categories: [Awards]
+  categories: [Recognitions]
 - date: 2026-07-19
   title: Arpit gave an invited talk at ChinaVis 2026.
   categories: [Conference, Talks]
@@ -46,7 +54,7 @@
   categories: [Talks]
 - date: 2026-06-24
   title: Giann, Cyrus, and Arpit won the CSE Best FYP Award.
-  categories: [Awards]
+  categories: [Recognitions]
 - date: 2026-06-01
   title: Welcome Olivia, Kushall, and Martin to the lab as research interns.
   categories: [Milestones]
@@ -55,10 +63,10 @@
   categories: [Milestones]
 - date: 2026-04-15
   title: Theo awarded the AFLSP 2026–27 scholarship. Congrats Theo!
-  categories: [Awards]
+  categories: [Recognitions]
 - date: 2026-04-15
   title: Eman named 1st runner-up in the 2026 3MT competition at HKUST. Congrats Eman!
-  categories: [Awards]
+  categories: [Recognitions]
 - date: 2026-04-13
   title: Three papers and three extended abstracts at CHI 2026. Congrats Yanwei, Jianheng, Antariksh, and Haichang!
   categories: [Publications, Conference, Talks]
@@ -74,7 +82,7 @@
   categories: [Talks]
 - date: 2025-11-02
   title: Arpit received the 2025 IEEE VGTC Visualization Dissertation Award.
-  categories: [Awards]
+  categories: [Recognitions]
   links: [{ label: Dissertation, url: /projects/2024-dissertation-guidance-arpit/ }]
 - date: 2025-11-02
   title: Two works at IEEE VIS 2025. Congrats Tenghao!
