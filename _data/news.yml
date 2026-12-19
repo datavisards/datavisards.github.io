@@ -1,12 +1,12 @@
 # Newest first. Categories: Milestones | Conference | Publications | Talks | Recognitions
 - date: 2026-12-19
-  title: Exploropleth is featured on the cover of the 2026 issue of the leading cartography journal CaGIS, and it is Chapter 5.12 in the popular 2026 edition of Thematic Cartography and Geovisualization.
+  title: Exploropleth is featured on the cover of the 2026 issue of the leading cartography journal CaGIS, with Resiliency shown in the cover image, and it is Chapter 5.12 in the popular 2026 edition of Thematic Cartography and Geovisualization.
   categories: [Publications, Recognitions]
   links:
     - { label: Journal cover, url: https://www.tandfonline.com/toc/tcag20/current }
-    - { label: X post, url: https://x.com/cartographyGIS/status/2132490969090273561 }
     - { label: Textbook chapter, url: https://www.routledge.com/Thematic-Cartography-and-Geovisualization/Slocum-McMaster-Kessler-Howard/p/book/9781041033752 }
     - { label: Exploropleth, url: /projects/2025-paper-exploropleth/ }
+    - { label: Resiliency, url: /projects/2023-paper-resiliency/ }
 - date: 2026-12-14
   title: Jieliang passed his PhD qualifying exam. Congrats Jieliang!
   categories: [Milestones]
