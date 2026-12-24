@@ -17,7 +17,7 @@ links:
   video:
     - url: https://youtu.be/tb9lLB9w22Q
   demo:
-    - url: https://poseforge-datavisards.netlify.app/
+    - url: https://poseforge-vis.vercel.app/
   slides:
     - url: /assets/pdfs/slides/2027-slides-poseforge.pdf
   code:
