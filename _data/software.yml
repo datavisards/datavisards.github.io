@@ -11,7 +11,7 @@
 - name: PoseForge
   description: Analyze cricket batting technique from video footage.
   image: /assets/images/software/poseforge.png
-  demo: https://poseforge-datavisards.netlify.app/
+  demo:  https://pose-forge-ethw.vercel.app/
   code: https://github.com/datavisards/PoseForge
 
 - name: WebSeek
